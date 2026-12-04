@@ -3027,6 +3027,10 @@ textarea {
   background: var(--color-surface-gray);
 }
 
+.admin-body [hidden] {
+  display: none !important;
+}
+
 .admin-login-wrap {
   min-height: 100vh;
   display: flex;

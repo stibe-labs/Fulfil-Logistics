@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="favicon.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body class="admin-body">
   <!-- AUTH GATE (Visible until verified by Worker session cookie) -->
@@ -285,7 +285,7 @@
     </main>
   </div>
 
-  <script src="store.js"></script>
+  <script src="store.js?v=3"></script>
   <script>
 /* ==========================================================================
    FULFIL EXPRESS LOGISTICS — ADMIN DASHBOARD CONTROLLER
@@ -848,16 +848,28 @@
   const logoutBtn = document.getElementById('adminLogoutBtn');
 
   function unlockDashboard() {
-    if (loginGate) loginGate.hidden = true;
-    if (appRoot) appRoot.hidden = false;
+    if (loginGate) {
+      loginGate.hidden = true;
+      loginGate.style.display = 'none';
+    }
+    if (appRoot) {
+      appRoot.hidden = false;
+      appRoot.style.display = 'block';
+    }
     resetNewsForm();
     resetCareerForm();
     renderAll();
   }
 
   function lockDashboard(msg) {
-    if (appRoot) appRoot.hidden = true;
-    if (loginGate) loginGate.hidden = false;
+    if (appRoot) {
+      appRoot.hidden = true;
+      appRoot.style.display = 'none';
+    }
+    if (loginGate) {
+      loginGate.hidden = false;
+      loginGate.style.display = 'flex';
+    }
     if (loginErrorEl) loginErrorEl.textContent = msg || '';
   }
 
