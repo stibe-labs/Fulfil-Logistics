@@ -1,12 +1,14 @@
 /* ==========================================================================
-   FULFIL EXPRESS LOGISTICS — CLIENT DATA STORE (localStorage + Live Sync)
-   Powers dynamic News, Quotes, Careers, and Applications across public pages & admin
+   FULFIL EXPRESS LOGISTICS — CLIENT DATA STORE (Cloudflare KV + localStorage)
+   Powers News, Quotes, Careers, and Applications across public & admin URLs
    ========================================================================== */
 
 (function (global) {
   'use strict';
 
   const STORAGE_KEY = 'fulfil_express_admin_v1';
+  const PUBLIC_SITE_ORIGIN = 'https://fulfil-logistics.stibelabs.workers.dev';
+  const ADMIN_SITE_ORIGIN = 'https://fulfil-admin.stibelabs.workers.dev';
 
   const DEFAULT_DATA = {
     news: [
@@ -137,6 +139,8 @@
     ],
   };
 
+  let remoteSupported = typeof global.fetch === 'function';
+
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
@@ -148,10 +152,12 @@
   }
 
   function slugify(str) {
-    return String(str || '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '') || `item-${Date.now()}`;
+    return (
+      String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '') || `item-${Date.now()}`
+    );
   }
 
   function readState() {
@@ -176,14 +182,73 @@
     }
   }
 
-  function writeState(next) {
+  function writeLocalState(next) {
     try {
       global.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       global.dispatchEvent(new CustomEvent('fulfil:store-updated', { detail: next }));
     } catch (_) {
-      // Ignore storage quota errors gracefully
+      // Ignore storage quota errors cleanly
     }
     return next;
+  }
+
+  function syncRemoteKey(key, value) {
+    if (!remoteSupported || typeof global.fetch !== 'function') return;
+    global
+      .fetch('/api/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ op: 'save_all', key, value }),
+        keepalive: true,
+      })
+      .catch(() => {});
+  }
+
+  function appendRemoteItem(key, item, fallbackList) {
+    if (!remoteSupported || typeof global.fetch !== 'function') return;
+    global
+      .fetch('/api/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ op: 'append', key, item, fallbackList }),
+        keepalive: true,
+      })
+      .catch(() => {});
+  }
+
+  async function syncFromCloud() {
+    if (typeof global.fetch !== 'function') return null;
+    try {
+      const res = await global.fetch('/api/store', { cache: 'no-store' });
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) {
+        remoteSupported = false;
+        return null;
+      }
+      remoteSupported = true;
+      const remote = await res.json();
+      const current = readState();
+      const next = clone(current);
+      let changed = false;
+
+      ['news', 'careers', 'quotes', 'applications'].forEach((key) => {
+        if (Array.isArray(remote[key])) {
+          if (JSON.stringify(next[key]) !== JSON.stringify(remote[key])) {
+            next[key] = remote[key];
+            changed = true;
+          }
+        } else {
+          // Initialize empty KV bucket with defaults once
+          syncRemoteKey(key, next[key]);
+        }
+      });
+
+      if (changed) writeLocalState(next);
+      return next;
+    } catch (_) {
+      remoteSupported = false;
+      return null;
+    }
   }
 
   function escapeHTML(str) {
@@ -197,7 +262,10 @@
 
   const FulfilStore = {
     STORAGE_KEY,
+    PUBLIC_SITE_ORIGIN,
+    ADMIN_SITE_ORIGIN,
     escapeHTML,
+    syncFromCloud,
 
     getAll() {
       return readState();
@@ -225,14 +293,16 @@
       } else {
         state.news.unshift(entry);
       }
-      writeState(state);
+      writeLocalState(state);
+      syncRemoteKey('news', state.news);
       return entry;
     },
 
     deleteNews(id) {
       const state = readState();
       state.news = state.news.filter((n) => n.id !== id);
-      writeState(state);
+      writeLocalState(state);
+      syncRemoteKey('news', state.news);
     },
 
     getCareers(onlyOpen) {
@@ -264,14 +334,16 @@
       } else {
         state.careers.push(entry);
       }
-      writeState(state);
+      writeLocalState(state);
+      syncRemoteKey('careers', state.careers);
       return entry;
     },
 
     deleteCareer(id) {
       const state = readState();
       state.careers = state.careers.filter((c) => c.id !== id);
-      writeState(state);
+      writeLocalState(state);
+      syncRemoteKey('careers', state.careers);
     },
 
     getQuotes() {
@@ -291,8 +363,10 @@
         status: 'New',
         createdAt: nowStamp(),
       };
+      const fallbackBefore = clone(state.quotes);
       state.quotes.unshift(entry);
-      writeState(state);
+      writeLocalState(state);
+      appendRemoteItem('quotes', entry, fallbackBefore);
       return entry;
     },
 
@@ -301,14 +375,16 @@
       const item = state.quotes.find((q) => q.id === id);
       if (item) {
         item.status = status;
-        writeState(state);
+        writeLocalState(state);
+        syncRemoteKey('quotes', state.quotes);
       }
     },
 
     deleteQuote(id) {
       const state = readState();
       state.quotes = state.quotes.filter((q) => q.id !== id);
-      writeState(state);
+      writeLocalState(state);
+      syncRemoteKey('quotes', state.quotes);
     },
 
     getApplications() {
@@ -327,8 +403,10 @@
         status: 'New',
         createdAt: nowStamp(),
       };
+      const fallbackBefore = clone(state.applications);
       state.applications.unshift(entry);
-      writeState(state);
+      writeLocalState(state);
+      appendRemoteItem('applications', entry, fallbackBefore);
       return entry;
     },
 
@@ -337,20 +415,29 @@
       const item = state.applications.find((a) => a.id === id);
       if (item) {
         item.status = status;
-        writeState(state);
+        writeLocalState(state);
+        syncRemoteKey('applications', state.applications);
       }
     },
 
     deleteApplication(id) {
       const state = readState();
       state.applications = state.applications.filter((a) => a.id !== id);
-      writeState(state);
+      writeLocalState(state);
+      syncRemoteKey('applications', state.applications);
     },
 
     resetDefaults() {
-      return writeState(clone(DEFAULT_DATA));
+      const next = clone(DEFAULT_DATA);
+      writeLocalState(next);
+      ['news', 'careers', 'quotes', 'applications'].forEach((k) => syncRemoteKey(k, next[k]));
+      return next;
     },
   };
+
+  if (typeof global.document !== 'undefined') {
+    syncFromCloud();
+  }
 
   global.FulfilStore = FulfilStore;
 })(window);

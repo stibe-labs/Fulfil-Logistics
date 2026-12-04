@@ -538,9 +538,37 @@
     showToast('Restored default demo news, careers, quotes, and applications.');
   });
 
-  // Live Cross-Tab Sync
+  // Resolve public-site links when hosted on standalone admin origin
+  if (window.location.hostname.endsWith('.workers.dev')) {
+    document.querySelectorAll('[data-public-link]').forEach((a) => {
+      const raw = a.getAttribute('href') || 'index.html';
+      const cleanPath = raw === 'index.html' ? '' : raw.replace('.html', '');
+      a.setAttribute('href', `${Store.PUBLIC_SITE_ORIGIN}/${cleanPath}`);
+    });
+    const brandLink = document.querySelector('.nav-brand');
+    if (brandLink) brandLink.setAttribute('href', '/');
+  }
+
+  // Sync Now + Focus Auto-Refresh + Live Cross-Tab Sync
+  const refreshBtn = document.getElementById('adminRefreshBtn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', async () => {
+      await Store.syncFromCloud();
+      renderAll();
+      showToast('Synced latest Quotes, News, Careers & Applications.');
+    });
+  }
+
+  window.addEventListener('focus', () => {
+    Store.syncFromCloud();
+  });
+
   window.addEventListener('storage', (e) => {
     if (e.key === Store.STORAGE_KEY) renderAll();
+  });
+
+  window.addEventListener('fulfil:store-updated', () => {
+    renderAll();
   });
 
   function renderAll() {

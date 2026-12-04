@@ -1,8 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fulfil-logistics",
+  "main": "worker.js",
   "compatibility_date": "2026-12-04",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "FULFIL_DATA",
+      "id": "aab9dfb6dfd2473d8d94b92d9bb9dc5d"
+    }
+  ]
 }

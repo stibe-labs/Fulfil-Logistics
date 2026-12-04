@@ -15,20 +15,20 @@
 <body class="admin-body">
   <header class="site-header">
     <nav class="nav-grid" aria-label="Admin Navigation">
-      <a class="nav-cell nav-link" href="index.html">Live Site</a>
-      <a class="nav-cell nav-link" href="news.html">News Page</a>
-      <a class="nav-cell nav-link" href="careers.html">Careers Page</a>
+      <a class="nav-cell nav-link" href="index.html" data-public-link>Live Site</a>
+      <a class="nav-cell nav-link" href="news.html" data-public-link>News Page</a>
+      <a class="nav-cell nav-link" href="careers.html" data-public-link>Careers Page</a>
       <a class="nav-cell nav-brand" href="admin.html"><img src="logo.png" alt="Fulfil Star Logistics" /></a>
-      <a class="nav-cell nav-link" href="contact.html#quote">Quote Form</a>
+      <a class="nav-cell nav-link" href="contact.html#quote" data-public-link>Quote Form</a>
       <button class="nav-cell nav-link admin-reset-nav" type="button" id="adminResetBtn">Reset Demo</button>
       <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
-      <a class="nav-cell nav-cta" href="index.html">Exit Admin <span aria-hidden="true">&rarr;</span></a>
+      <a class="nav-cell nav-cta" href="index.html" data-public-link>Exit Admin <span aria-hidden="true">&rarr;</span></a>
     </nav>
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="index.html">Live Site</a>
-      <a href="news.html">News &amp; Updates</a>
-      <a href="careers.html">Careers Page</a>
-      <a href="contact.html#quote">Quote Form</a>
+      <a href="index.html" data-public-link>Live Site</a>
+      <a href="news.html" data-public-link>News &amp; Updates</a>
+      <a href="careers.html" data-public-link>Careers Page</a>
+      <a href="contact.html#quote" data-public-link>Quote Form</a>
     </div>
   </header>
 
@@ -41,7 +41,8 @@
             <h1 class="h2-display">Admin Dashboard</h1>
           </div>
           <div class="admin-head-actions">
-            <span class="admin-toast" id="adminToast" aria-live="polite">Synced with browser storage &amp; live pages.</span>
+            <button class="admin-btn-ghost" type="button" id="adminRefreshBtn">Sync Now</button>
+            <span class="admin-toast" id="adminToast" aria-live="polite">Synced with cloud storage.</span>
           </div>
         </div>
 
@@ -165,7 +166,7 @@
               <div class="admin-list-col">
                 <div class="admin-list-head">
                   <span class="field-label">Published Articles (Live on Home &amp; News Pages)</span>
-                  <a class="inline-action-link" href="news.html" target="_blank">Preview News &rarr;</a>
+                  <a class="inline-action-link" href="news.html" target="_blank" data-public-link>Preview News &rarr;</a>
                 </div>
                 <div class="admin-list" id="newsAdminList"></div>
               </div>
@@ -222,7 +223,7 @@
               <div class="admin-list-col">
                 <div class="admin-list-head">
                   <span class="field-label">Career Listings (Live on Careers Page)</span>
-                  <a class="inline-action-link" href="careers.html" target="_blank">Preview Careers &rarr;</a>
+                  <a class="inline-action-link" href="careers.html" target="_blank" data-public-link>Preview Careers &rarr;</a>
                 </div>
                 <div class="admin-list" id="careersAdminList"></div>
               </div>

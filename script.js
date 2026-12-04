@@ -217,6 +217,10 @@
         renderPublicCareers();
       }
     });
+    window.addEventListener('fulfil:store-updated', () => {
+      renderPublicNews();
+      renderPublicCareers();
+    });
   }
 
   // Bidirectional 3-Card Cascade (Forward on scroll down, Reverse on scroll up)

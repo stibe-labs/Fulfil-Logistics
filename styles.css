@@ -3060,6 +3060,13 @@ textarea {
   margin-bottom: 0.45rem;
 }
 
+.admin-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 .admin-toast {
   display: inline-block;
   font-size: var(--text-micro);
