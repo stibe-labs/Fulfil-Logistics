@@ -147,10 +147,9 @@ export default {
     const authConfigured = Boolean(env.ADMIN_USERNAME && env.ADMIN_PASSWORD && env.ADMIN_SESSION_SECRET);
 
     // ======================================================================
-    // AUTH ENDPOINTS (Only active on admin.* domain)
+    // AUTH ENDPOINTS (HMAC-SHA256 HttpOnly Cookie Session)
     // ======================================================================
     if (url.pathname === '/api/auth/session' && request.method === 'GET') {
-      if (!adminHost) return new Response('Not Found', { status: 404 });
       const session = await getAuthenticatedSession(request, env);
       return jsonResponse({
         configured: authConfigured,
@@ -160,7 +159,6 @@ export default {
     }
 
     if (url.pathname === '/api/auth/login' && request.method === 'POST') {
-      if (!adminHost) return new Response('Not Found', { status: 404 });
       if (!authConfigured) {
         return jsonResponse({ error: 'Admin secrets not configured on server.' }, 503);
       }
@@ -187,7 +185,6 @@ export default {
     }
 
     if (url.pathname === '/api/auth/logout' && request.method === 'POST') {
-      if (!adminHost) return new Response('Not Found', { status: 404 });
       return jsonResponse(
         { authenticated: false },
         200,
@@ -202,12 +199,9 @@ export default {
       if (!env.FULFIL_DATA) {
         return jsonResponse({ error: 'KV binding FULFIL_DATA missing' }, 500);
       }
-      const session = adminHost ? await getAuthenticatedSession(request, env) : null;
+      const session = await getAuthenticatedSession(request, env);
 
-      if (adminHost) {
-        if (!session) {
-          return jsonResponse({ error: 'Authentication required' }, 401);
-        }
+      if (session) {
         const [news, careers, quotes, applications] = await Promise.all([
           readKey(env.FULFIL_DATA, 'news'),
           readKey(env.FULFIL_DATA, 'careers'),
@@ -215,6 +209,10 @@ export default {
           readKey(env.FULFIL_DATA, 'applications'),
         ]);
         return jsonResponse({ news, careers, quotes, applications, authenticated: true });
+      }
+
+      if (adminHost) {
+        return jsonResponse({ error: 'Authentication required' }, 401);
       }
 
       const [news, careers] = await Promise.all([
@@ -257,10 +255,10 @@ export default {
         return jsonResponse({ ok: true, count: updated.length });
       }
 
-      // Admin writes require authenticated Admin host session
+      // Admin writes require valid authenticated session
       if (body.op === 'save_all' && Array.isArray(body.value)) {
-        const session = adminHost ? await getAuthenticatedSession(request, env) : null;
-        if (!adminHost || !session) {
+        const session = await getAuthenticatedSession(request, env);
+        if (!session) {
           return jsonResponse({ error: 'Unauthorized' }, 401);
         }
         await env.FULFIL_DATA.put(key, JSON.stringify(body.value));
@@ -271,18 +269,21 @@ export default {
     }
 
     // ======================================================================
-    // HOST-BASED PAGE ROUTING (Single Worker)
+    // HOST & /admin PORTAL ROUTING (Single Worker, Zero Site Redirects)
     // ======================================================================
+    const serveAdminPage = () =>
+      new Response(adminHtml, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
+
     if (adminHost) {
       if (url.pathname === '/' || url.pathname === '/index.html') {
-        return new Response(adminHtml, {
-          status: 200,
-          headers: {
-            'Content-Type': 'text/html; charset=utf-8',
-            'Cache-Control': 'no-store',
-            'X-Robots-Tag': 'noindex, nofollow',
-          },
-        });
+        return serveAdminPage();
       }
 
       if (PUBLIC_ASSET_ALLOW_ON_ADMIN.has(url.pathname) || url.pathname.startsWith('/assets/')) {
@@ -292,9 +293,12 @@ export default {
       return new Response('Not Found', { status: 404 });
     }
 
-    // Public site domain: block any admin paths strictly
-    if (url.pathname === '/admin' || url.pathname === '/admin.html' || url.pathname === '/admin.js') {
-      return new Response('Not Found', { status: 404 });
+    if (url.pathname === '/admin/') {
+      return Response.redirect(new URL('/admin', url.origin), 302);
+    }
+
+    if (url.pathname === '/admin' || url.pathname === '/admin.html') {
+      return serveAdminPage();
     }
 
     return env.ASSETS.fetch(request);
