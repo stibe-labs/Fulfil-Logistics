@@ -147,7 +147,7 @@ export default {
     const authConfigured = Boolean(env.ADMIN_USERNAME && env.ADMIN_PASSWORD && env.ADMIN_SESSION_SECRET);
 
     // ======================================================================
-    // AUTH ENDPOINTS (HMAC-SHA256 HttpOnly Cookie Session)
+    // AUTH ENDPOINTS (Protected Admin Portal — /admin or admin.* domain)
     // ======================================================================
     if (url.pathname === '/api/auth/session' && request.method === 'GET') {
       const session = await getAuthenticatedSession(request, env);
@@ -193,15 +193,19 @@ export default {
     }
 
     // ======================================================================
-    // DATA API (Public gets news/careers; Quotes & Applications require Admin Auth)
+    // DATA API (Public gets news/careers; Quotes & Applications require Auth)
     // ======================================================================
     if (url.pathname === '/api/store' && request.method === 'GET') {
       if (!env.FULFIL_DATA) {
         return jsonResponse({ error: 'KV binding FULFIL_DATA missing' }, 500);
       }
+      const wantsAdminScope = adminHost || url.searchParams.get('scope') === 'admin';
       const session = await getAuthenticatedSession(request, env);
 
-      if (session) {
+      if (wantsAdminScope) {
+        if (!session) {
+          return jsonResponse({ error: 'Authentication required' }, 401);
+        }
         const [news, careers, quotes, applications] = await Promise.all([
           readKey(env.FULFIL_DATA, 'news'),
           readKey(env.FULFIL_DATA, 'careers'),
@@ -209,10 +213,6 @@ export default {
           readKey(env.FULFIL_DATA, 'applications'),
         ]);
         return jsonResponse({ news, careers, quotes, applications, authenticated: true });
-      }
-
-      if (adminHost) {
-        return jsonResponse({ error: 'Authentication required' }, 401);
       }
 
       const [news, careers] = await Promise.all([
@@ -255,7 +255,7 @@ export default {
         return jsonResponse({ ok: true, count: updated.length });
       }
 
-      // Admin writes require valid authenticated session
+      // Admin writes require valid authenticated session cookie
       if (body.op === 'save_all' && Array.isArray(body.value)) {
         const session = await getAuthenticatedSession(request, env);
         if (!session) {
@@ -269,21 +269,18 @@ export default {
     }
 
     // ======================================================================
-    // HOST & /admin PORTAL ROUTING (Single Worker, Zero Site Redirects)
+    // HOST & PATH ROUTING (Single Worker)
     // ======================================================================
-    const serveAdminPage = () =>
-      new Response(adminHtml, {
-        status: 200,
-        headers: {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Cache-Control': 'no-store',
-          'X-Robots-Tag': 'noindex, nofollow',
-        },
-      });
-
     if (adminHost) {
-      if (url.pathname === '/' || url.pathname === '/index.html') {
-        return serveAdminPage();
+      if (url.pathname === '/' || url.pathname === '/index.html' || url.pathname === '/admin') {
+        return new Response(adminHtml, {
+          status: 200,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-store',
+            'X-Robots-Tag': 'noindex, nofollow',
+          },
+        });
       }
 
       if (PUBLIC_ASSET_ALLOW_ON_ADMIN.has(url.pathname) || url.pathname.startsWith('/assets/')) {
@@ -293,12 +290,20 @@ export default {
       return new Response('Not Found', { status: 404 });
     }
 
-    if (url.pathname === '/admin/') {
-      return Response.redirect(new URL('/admin', url.origin), 302);
+    // Direct /admin portal route on main Worker domain (also supports separate admin.* domain)
+    if (url.pathname === '/admin' || url.pathname === '/admin/') {
+      return new Response(adminHtml, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
     }
 
-    if (url.pathname === '/admin' || url.pathname === '/admin.html') {
-      return serveAdminPage();
+    if (url.pathname === '/admin.html') {
+      return new Response('Not Found', { status: 404 });
     }
 
     return env.ASSETS.fetch(request);

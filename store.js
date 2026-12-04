@@ -214,10 +214,11 @@
       .catch(() => {});
   }
 
-  async function syncFromCloud() {
+  async function syncFromCloud(adminScope = false) {
     if (typeof global.fetch !== 'function') return null;
     try {
-      const res = await global.fetch('/api/store', { cache: 'no-store' });
+      const endpoint = adminScope ? '/api/store?scope=admin' : '/api/store';
+      const res = await global.fetch(endpoint, { cache: 'no-store' });
       const ct = res.headers.get('content-type') || '';
       if (!res.ok || !ct.includes('application/json')) {
         remoteSupported = false;
@@ -270,7 +271,7 @@
     if (!res.ok) {
       throw new Error(payload.error || 'Invalid credentials');
     }
-    await syncFromCloud();
+    await syncFromCloud(true);
     return payload;
   }
 

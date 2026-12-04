@@ -894,14 +894,14 @@
         lockDashboard('Session expired. Please sign in again.');
         return;
       }
-      await Store.syncFromCloud();
+      await Store.syncFromCloud(true);
       renderAll();
       showToast('Synced latest Quotes, News, Careers & Applications.');
     });
   }
 
   window.addEventListener('focus', () => {
-    if (appRoot && !appRoot.hidden) Store.syncFromCloud();
+    if (appRoot && !appRoot.hidden) Store.syncFromCloud(true);
   });
 
   window.addEventListener('storage', (e) => {
@@ -927,7 +927,7 @@
     const session = await Store.getAuthSession();
 
     if (session.authenticated) {
-      await Store.syncFromCloud();
+      await Store.syncFromCloud(true);
       unlockDashboard();
       return;
     }
