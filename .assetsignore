@@ -4,10 +4,6 @@
 .wrangler/**
 .gitignore
 .assetsignore
-admin-dist
-admin-dist/**
 admin.html
-admin.js
 worker.js
 wrangler.jsonc
-wrangler.admin.jsonc

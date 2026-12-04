@@ -7,8 +7,6 @@
   'use strict';
 
   const STORAGE_KEY = 'fulfil_express_admin_v1';
-  const PUBLIC_SITE_ORIGIN = 'https://fulfil-logistics.stibelabs.workers.dev';
-  const ADMIN_SITE_ORIGIN = 'https://fulfil-admin.stibelabs.workers.dev';
 
   const DEFAULT_DATA = {
     news: [
@@ -237,9 +235,6 @@
             next[key] = remote[key];
             changed = true;
           }
-        } else {
-          // Initialize empty KV bucket with defaults once
-          syncRemoteKey(key, next[key]);
         }
       });
 
@@ -249,6 +244,40 @@
       remoteSupported = false;
       return null;
     }
+  }
+
+  async function getAuthSession() {
+    if (typeof global.fetch !== 'function') return { configured: false, authenticated: false };
+    try {
+      const res = await global.fetch('/api/auth/session', { cache: 'no-store' });
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) {
+        return { configured: false, authenticated: false };
+      }
+      return await res.json();
+    } catch (_) {
+      return { configured: false, authenticated: false };
+    }
+  }
+
+  async function loginAdmin(username, password) {
+    const res = await global.fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(payload.error || 'Invalid credentials');
+    }
+    await syncFromCloud();
+    return payload;
+  }
+
+  async function logoutAdmin() {
+    try {
+      await global.fetch('/api/auth/logout', { method: 'POST' });
+    } catch (_) {}
   }
 
   function escapeHTML(str) {
@@ -262,10 +291,11 @@
 
   const FulfilStore = {
     STORAGE_KEY,
-    PUBLIC_SITE_ORIGIN,
-    ADMIN_SITE_ORIGIN,
     escapeHTML,
     syncFromCloud,
+    getAuthSession,
+    loginAdmin,
+    logoutAdmin,
 
     getAll() {
       return readState();
