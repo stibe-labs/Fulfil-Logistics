@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FULFIL - Logistics And Transportation</title>
+  <meta name="description" content="Fulfil Express provides simple, secure and affordable logistics solutions including air cargo, sea freight, courier, packing and door-to-door delivery across GCC and other countries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- TOP EXPOSED HAIRLINE GRID NAVBAR -->
+  <header class="site-header">
+    <nav class="nav-grid" aria-label="Primary Navigation">
+      <a class="nav-cell nav-link" href="about.html">About</a>
+      <a class="nav-cell nav-link" href="services.html">Services</a>
+      <a class="nav-cell nav-link" href="news.html">News &amp; Updates</a>
+      <a class="nav-cell nav-brand" href="index.html" aria-label="Fulfil Express Logistics Home">
+        <img src="logo.png" alt="Fulfil Star Logistics" />
+      </a>
+      <a class="nav-cell nav-link" href="careers.html">Careers</a>
+      <a class="nav-cell nav-link" href="contact.html">Contact</a>
+      <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">
+        Menu
+      </button>
+      <a class="nav-cell nav-cta" href="tracking.html">Track Order <span aria-hidden="true">&rarr;</span></a>
+    </nav>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="news.html">News &amp; Updates</a>
+      <a href="careers.html">Career</a>
+      <a href="tracking.html">Track Order</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         1. BANNER / HERO AREA (OVERLAPPED BY SUSPENDED CONTAINER)
+         ==================================================================== -->
+    <section class="hero">
+      <div class="hero-cable-seam" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-stage">
+          <h1 class="hero-title">
+            Fast, Safe &amp; Reliable<br />Cargo Services
+          </h1>
+          <div class="hero-cutout-wrap">
+            <div class="hero-swing-pivot" id="heroSwingPivot">
+              <img
+                class="hero-cutout-img"
+                data-parallax="0.14"
+                src="assets/hero-container.png"
+                alt="Suspended red shipping container overlapping Fulfil headline"
+              />
+            </div>
+            <div class="hero-container-hitbox" id="heroContainerHitbox" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="split-intro" style="padding-top: clamp(3.5rem, 6vw, 5.5rem); padding-bottom: 2rem; align-items: center;">
+          <div>
+            <p class="editorial-lead">
+              Fulfil Express provides simple, secure and affordable logistics solutions including air cargo, sea freight, courier, packing and door-to-door delivery across GCC and other countries.
+            </p>
+            <div class="hero-badges">
+              <span class="hero-badge">Real-Time Tracking</span>
+              <span class="hero-badge">GCC and other countries</span>
+              <span class="hero-badge">24/7 Customer Support</span>
+            </div>
+          </div>
+          <form class="grid-box" action="https://fulfilcargo.com/tracking" method="get" target="_blank">
+            <div class="tracker-input-row" style="border-bottom: none;">
+              <div class="tracker-input-wrap">
+                <input class="field-control" id="homeAwb" name="awb" type="text" required placeholder="AWB No" aria-label="AWB No" />
+              </div>
+              <button class="btn-red-cell" type="submit">
+                Track <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="hero-meta-strip" style="margin-top: 1rem;">
+          <span>011 71522681 &bull; fulfilexpressdelhi@gmail.com &bull; Mon - Sun: 10.00 am - 5.30 pm</span>
+          <div class="subpage-pills">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="news.html">News &amp; Updates</a>
+            <a href="careers.html">Career</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. FEATURES AREA (SAFE HANDLING, LICENSED & INSURED, EXPERIENCED TEAM)
+         ==================================================================== -->
+    <section class="block-section band-white" style="border-top: none;">
+      <div class="container">
+        <div class="matrix-grid matrix-grid--3 features-cascade" id="featuresCascade" data-cascade-row>
+          <article class="matrix-cell feature-card-1">
+            <span class="cell-num">01 / Feature</span>
+            <h3 class="cell-title">Safe &amp; Secure Handling</h3>
+            <p class="cell-desc">Every shipment is handled with care using proper packing, labeling and secure loading.</p>
+          </article>
+          <article class="matrix-cell feature-card-2">
+            <span class="cell-num">02 / Feature</span>
+            <h3 class="cell-title">Licensed &amp; Insured Service</h3>
+            <p class="cell-desc">Fully compliant operations with optional cargo insurance for extra protection.</p>
+          </article>
+          <article class="matrix-cell feature-card-3">
+            <span class="cell-num">03 / Feature</span>
+            <h3 class="cell-title">Experienced Logistics Team</h3>
+            <p class="cell-desc">25+ years of experience managing air, sea, road and courier shipments across GCC &amp; India.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. ABOUT US (SCROLL FRAME-BY-FRAME SHIP VIDEO + TYPEWRITER REVEAL)
+         ==================================================================== -->
+    <section class="service-band about-video-section" id="about">
+      <canvas class="about-video-canvas" id="aboutVideoCanvas" aria-hidden="true"></canvas>
+      <div class="about-video-scrim" aria-hidden="true"></div>
+
+      <div class="container about-video-content">
+        <div class="split-intro split-intro--flush">
+          <h2 class="h2-display" data-typewriter data-type-order="0" data-type-speed="22">
+            Trusted Cargo &amp;<br />Logistics Since 1993
+          </h2>
+          <div>
+            <p class="editorial-lead" data-typewriter data-type-order="1" data-type-speed="8">
+              Fulfil Express Logistics Services offers reliable cargo and transportation solutions connecting GCC and other countries. We handle air cargo, sea freight, courier, packing, warehousing, and door-to-door delivery with full customer support.
+            </p>
+          </div>
+        </div>
+
+        <div class="overlay-stage">
+          <div class="overlay-visual-col" style="min-height: auto;">
+            <span class="overlay-index" data-typewriter data-type-order="2" data-type-speed="20">150+ Service Locations</span>
+            <h2 class="overlay-headline" data-typewriter data-type-order="3" data-type-speed="22">
+              Delivering With<br />Trust 25+ Years
+            </h2>
+          </div>
+
+          <div class="service-copy-col">
+            <p class="editorial-lead" data-typewriter data-type-order="4" data-type-speed="8">
+              We provide end-to-end cargo solutions with fast delivery, safe handling and affordable pricing. Thousands of customers rely on our reliable GCC and other countries.
+            </p>
+            <p class="editorial-lead" data-typewriter data-type-order="5" data-type-speed="8">
+              Whether personal shipments or commercial cargo, our team ensures smooth processing, proper documentation and real-time updates until delivery.
+            </p>
+            <div>
+              <a class="inline-action-link" href="about.html" data-typewriter data-type-order="6" data-type-speed="20">About Us &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3.5 BLACK SCROLL-DRIVEN TICKER ROW (5.5 ITEMS VISIBLE)
+         ==================================================================== -->
+    <div class="scroll-ticker-band" id="scrollTickerBand" aria-label="Fulfil Express Highlights">
+      <div class="scroll-ticker-track" id="scrollTickerTrack">
+        <div class="ticker-set">
+          <span class="ticker-item">Door-to-Door Cargo</span>
+          <span class="ticker-item">Air &amp; Sea Freight</span>
+          <span class="ticker-item">Professional Packing</span>
+          <span class="ticker-item">Customs Assistance</span>
+          <span class="ticker-item">Fast Delivery</span>
+          <span class="ticker-item">Affordable Pricing</span>
+          <span class="ticker-item">150+ Service Locations</span>
+        </div>
+        <div class="ticker-set" aria-hidden="true">
+          <span class="ticker-item">Door-to-Door Cargo</span>
+          <span class="ticker-item">Air &amp; Sea Freight</span>
+          <span class="ticker-item">Professional Packing</span>
+          <span class="ticker-item">Customs Assistance</span>
+          <span class="ticker-item">Fast Delivery</span>
+          <span class="ticker-item">Affordable Pricing</span>
+          <span class="ticker-item">150+ Service Locations</span>
+        </div>
+        <div class="ticker-set" aria-hidden="true">
+          <span class="ticker-item">Door-to-Door Cargo</span>
+          <span class="ticker-item">Air &amp; Sea Freight</span>
+          <span class="ticker-item">Professional Packing</span>
+          <span class="ticker-item">Customs Assistance</span>
+          <span class="ticker-item">Fast Delivery</span>
+          <span class="ticker-item">Affordable Pricing</span>
+          <span class="ticker-item">150+ Service Locations</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         4. SERVICES AREA (COMPREHENSIVE LOGISTICS SERVICES — 9 HOME CARDS + PLANE FLYBY)
+         ==================================================================== -->
+    <section class="block-section band-white services-flyby-section" id="services">
+      <div class="services-flyby-layer" aria-hidden="true">
+        <img
+          class="plane-flyby-img"
+          id="planeFlybyImg"
+          src="assets/air-cargo.png"
+          alt=""
+        />
+      </div>
+
+      <div class="container">
+        <div class="split-intro split-intro--flush">
+          <h2 class="h2-display">
+            Comprehensive<br />Logistics Services
+          </h2>
+          <div>
+            <p class="editorial-lead">
+              We handle all types of cargo from GCC to India with secure packing, fast delivery, and complete tracking support.
+            </p>
+            <a class="inline-action-link" href="services.html">View All Services &rarr;</a>
+          </div>
+        </div>
+
+        <div class="air-route-stage" id="airRouteStage">
+          <div class="route-trail-glow" aria-hidden="true"></div>
+
+          <!-- Normal crisp black layer -->
+          <div class="overlay-stage route-layer-normal">
+            <div class="overlay-visual-col" style="min-height: auto;">
+              <span class="overlay-index">Air &amp; Ocean Corridors</span>
+              <h2 class="overlay-headline">
+                Air Cargo &amp;<br />Global Freight
+              </h2>
+            </div>
+
+            <div class="service-copy-col">
+              <ul class="service-list">
+                <li><span>International Cargo</span><span>GCC to India</span></li>
+                <li><span>Sea Freight (FCL / LCL)</span><span>Commercial &amp; Personal</span></li>
+                <li><span>Air Cargo</span><span>Priority Transit</span></li>
+                <li><span>Customs Clearance</span><span>Smooth Processing</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Low-opacity red route layer revealed ONLY along the plane's flight path -->
+          <div class="overlay-stage route-layer-red" aria-hidden="true">
+            <div class="overlay-visual-col" style="min-height: auto;">
+              <span class="overlay-index">Air &amp; Ocean Corridors</span>
+              <div class="overlay-headline">
+                Air Cargo &amp;<br />Global Freight
+              </div>
+            </div>
+
+            <div class="service-copy-col">
+              <ul class="service-list">
+                <li><span>International Cargo</span><span>GCC to India</span></li>
+                <li><span>Sea Freight (FCL / LCL)</span><span>Commercial &amp; Personal</span></li>
+                <li><span>Air Cargo</span><span>Priority Transit</span></li>
+                <li><span>Customs Clearance</span><span>Smooth Processing</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exact 9 Services Grid from fulfilcargo.com Home Page (3x3 Cascade Rows) -->
+        <div class="matrix-grid matrix-grid--3 features-cascade" data-cascade-row>
+          <article class="matrix-cell feature-card-1">
+            <span class="cell-num">01</span>
+            <h3 class="cell-title">International Cargo</h3>
+            <p class="cell-desc">Door-to-door air and sea cargo from GCC to India with full safety and timely delivery.</p>
+          </article>
+          <article class="matrix-cell feature-card-2">
+            <span class="cell-num">02</span>
+            <h3 class="cell-title">Sea Freight (FCL / LCL)</h3>
+            <p class="cell-desc">Cost-effective sea cargo solutions for commercial and personal shipments.</p>
+          </article>
+          <article class="matrix-cell feature-card-3">
+            <span class="cell-num">03</span>
+            <h3 class="cell-title">GCC and other countries Specialist</h3>
+            <p class="cell-desc">Dedicated, fast-moving cargo network between GCC countries and India.</p>
+          </article>
+        </div>
+
+        <div class="matrix-grid matrix-grid--3 features-cascade cascade-row--next" data-cascade-row>
+          <article class="matrix-cell feature-card-1">
+            <span class="cell-num">04</span>
+            <h3 class="cell-title">Local Pickup &amp; Delivery</h3>
+            <p class="cell-desc">Quick and organized local pickup and forwarding within UAE, Qatar, Oman and more.</p>
+          </article>
+          <article class="matrix-cell feature-card-2">
+            <span class="cell-num">05</span>
+            <h3 class="cell-title">Air Cargo</h3>
+            <p class="cell-desc">Fast delivery for urgent shipments with priority air transit options.</p>
+          </article>
+          <article class="matrix-cell feature-card-3">
+            <span class="cell-num">06</span>
+            <h3 class="cell-title">Commercial Cargo</h3>
+            <p class="cell-desc">Bulk and business shipments with professional documentation and clearance.</p>
+          </article>
+        </div>
+
+        <div class="matrix-grid matrix-grid--3 features-cascade cascade-row--next" data-cascade-row>
+          <article class="matrix-cell feature-card-1">
+            <span class="cell-num">07</span>
+            <h3 class="cell-title">Customs Clearance</h3>
+            <p class="cell-desc">Smooth customs assistance ensuring quick processing without delays.</p>
+          </article>
+          <article class="matrix-cell feature-card-2">
+            <span class="cell-num">08</span>
+            <h3 class="cell-title">Warehousing</h3>
+            <p class="cell-desc">Safe storage and handling with item verification and sorting support.</p>
+          </article>
+          <article class="matrix-cell feature-card-3">
+            <span class="cell-num">09</span>
+            <h3 class="cell-title">Household Packing</h3>
+            <p class="cell-desc">Professional packing, moving and relocation services with high-quality materials.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. INDUSTRIES SECTION (500K+ COUNT UP + INTERACTIVE 3D CONTAINER)
+         ==================================================================== -->
+    <section class="service-band band-gray" id="industries">
+      <div class="container">
+        <div class="overlay-stage overlay-stage--reverse">
+          <div class="service-copy-col">
+            <div>
+              <div class="stat-big stat-big--red stat-count" id="deliveriesCount" data-count-target="500" data-count-suffix="K+">500K+</div>
+              <span class="field-label" style="display: block; margin-top: 0.5rem;">Deliveries Monthly</span>
+            </div>
+            <p class="editorial-lead">
+              We serve personal, commercial and industrial cargo needs with customized logistics solutions across GCC and other countries.
+            </p>
+            <div class="industry-bars" id="industryBars">
+              <div class="industry-bar-item" data-bar-pct="75">
+                <div class="industry-bar-head">
+                  <span>Personal Shipments</span>
+                  <span class="industry-bar-pct">75%</span>
+                </div>
+                <div class="industry-bar-track"><div class="industry-bar-fill"></div></div>
+              </div>
+              <div class="industry-bar-item" data-bar-pct="85">
+                <div class="industry-bar-head">
+                  <span>E-commerce Deliveries</span>
+                  <span class="industry-bar-pct">85%</span>
+                </div>
+                <div class="industry-bar-track"><div class="industry-bar-fill"></div></div>
+              </div>
+              <div class="industry-bar-item" data-bar-pct="55">
+                <div class="industry-bar-head">
+                  <span>Automotive Parts</span>
+                  <span class="industry-bar-pct">55%</span>
+                </div>
+                <div class="industry-bar-track"><div class="industry-bar-fill"></div></div>
+              </div>
+              <div class="industry-bar-item" data-bar-pct="65">
+                <div class="industry-bar-head">
+                  <span>Medical &amp; Healthcare</span>
+                  <span class="industry-bar-pct">65%</span>
+                </div>
+                <div class="industry-bar-track"><div class="industry-bar-fill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="overlay-visual-col industries-visual-col">
+            <h2 class="overlay-headline">
+              <span class="overlay-index">Personal &bull; Commercial &bull; Industrial</span>
+              Logistics Solutions<br />For All Needs
+            </h2>
+            <div class="overlay-cutout overlay-cutout--3d" id="container3dStage">
+              <canvas
+                class="container-3d-canvas"
+                id="container3dCanvas"
+                aria-label="Interactive 3D deep teal shipping container"
+              ></canvas>
+              <span class="container-3d-status" id="container3dStatus">Loading 3D Model...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. WHY CHOOSE US (SMILING COURIER + BOX TYPEWRITER + 4 REASONS)
+         ==================================================================== -->
+    <section class="advantages-section band-white" id="advantages">
+      <div class="container">
+        <div class="why-courier-stage">
+          <div class="why-left-col">
+            <span class="overlay-index">25+ Years Experience &bull; Why Choose Us</span>
+            <h2 class="overlay-headline">
+              Why Customers<br />Choose Fulfil
+            </h2>
+            <p class="editorial-lead why-subcopy">
+              Reliable, affordable and customer-friendly cargo delivery with on-time performance.
+            </p>
+          </div>
+
+          <div class="courier-box-col">
+            <div class="courier-box-stage" id="courierBoxStage">
+              <img
+                class="courier-box-img"
+                src="assets/courier-box.webp"
+                alt="Smiling Fulfil Express courier holding a cardboard box"
+              />
+              <div class="courier-box-label">
+                <span class="courier-box-type" id="courierBoxType">25+ Years<br />Experience</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-grid matrix-grid--4">
+          <article class="matrix-cell adv-card">
+            <span class="cell-num">01</span>
+            <div>
+              <h3 class="cell-title" style="margin-bottom: 0.5rem;">Fast Delivery</h3>
+              <p class="cell-desc">Quick pickup, fast transit and on-time delivery to all locations.</p>
+            </div>
+          </article>
+          <article class="matrix-cell adv-card">
+            <span class="cell-num">02</span>
+            <div>
+              <h3 class="cell-title" style="margin-bottom: 0.5rem;">Secure Handling</h3>
+              <p class="cell-desc">Safe packing, proper documentation and damage-free delivery.</p>
+            </div>
+          </article>
+          <article class="matrix-cell adv-card">
+            <span class="cell-num">03</span>
+            <div>
+              <h3 class="cell-title" style="margin-bottom: 0.5rem;">24/7 Support</h3>
+              <p class="cell-desc">Always available to assist with tracking, queries and updates.</p>
+            </div>
+          </article>
+          <article class="matrix-cell adv-card">
+            <span class="cell-num">04</span>
+            <div>
+              <h3 class="cell-title" style="margin-bottom: 0.5rem;">Affordable Pricing</h3>
+              <p class="cell-desc">Competitive rates for air, sea and road shipments without hidden charges.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. FEEDBACK SECTION (WHAT OUR CUSTOMERS SAY + 677K CLIENTS GLOBALLY)
+         ==================================================================== -->
+    <section class="block-section band-gray">
+      <div class="container">
+        <div class="split-intro split-intro--flush">
+          <h2 class="h2-display">
+            What Our<br />Customers Say
+          </h2>
+          <div>
+            <p class="editorial-lead">
+              Real experiences from customers who trust Fulfil Express for their shipments.
+            </p>
+            <span class="field-label" style="display: block; margin-top: 0.85rem; color: var(--color-red);">677k Clients Globally</span>
+          </div>
+        </div>
+
+        <div class="matrix-grid">
+          <article class="matrix-cell">
+            <span class="cell-num">Feedback 01</span>
+            <p class="quote-mark-text">
+              &ldquo;Very professional and fast service. My cargo reached India safely and on time. Highly recommended!&rdquo;
+            </p>
+            <h4 class="field-label" style="color: var(--color-ink);">Rahul Menon</h4>
+          </article>
+          <article class="matrix-cell">
+            <span class="cell-num">Feedback 02</span>
+            <p class="quote-mark-text">
+              &ldquo;Great packaging, smooth delivery and excellent customer support. Reliable logistics partner.&rdquo;
+            </p>
+            <h4 class="field-label" style="color: var(--color-ink);">Aisha Karim</h4>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. FUN FACTS (500+, 99.9%, 1M+, 4.9)
+         ==================================================================== -->
+    <section class="block-section band-white" style="padding-block: clamp(3rem, 5vw, 4.5rem);">
+      <div class="container">
+        <div class="matrix-grid matrix-grid--4">
+          <div class="matrix-cell">
+            <span class="stat-big stat-count" data-count-target="500" data-count-suffix="+" data-count-decimals="0">500+</span>
+            <span class="field-label">Happy Clients</span>
+          </div>
+          <div class="matrix-cell">
+            <span class="stat-big stat-big--red stat-count" data-count-target="99.9" data-count-suffix="%" data-count-decimals="1">99.9%</span>
+            <span class="field-label">On-Time Delivery</span>
+          </div>
+          <div class="matrix-cell">
+            <span class="stat-big stat-count" data-count-target="1000" data-count-mode="million" data-count-decimals="0">1M+</span>
+            <span class="field-label">Shipments Delivered</span>
+          </div>
+          <div class="matrix-cell">
+            <span class="stat-big stat-count" data-count-target="4.9" data-count-suffix="" data-count-decimals="1">4.9</span>
+            <span class="field-label">Customer Rating</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. NEWS & UPDATES (3 INDUSTRY ARTICLES)
+         ==================================================================== -->
+    <section class="block-section band-gray">
+      <div class="container">
+        <div class="split-intro split-intro--flush">
+          <h2 class="h2-display">
+            News &amp;<br />Updates
+          </h2>
+          <div>
+            <p class="editorial-lead">
+              Latest trade corridor updates between the Indian subcontinent, Middle East, and GCC countries.
+            </p>
+            <a class="inline-action-link" href="news.html">View All Articles &rarr;</a>
+          </div>
+        </div>
+
+        <div class="matrix-grid matrix-grid--3" id="homeNewsGrid">
+          <article class="matrix-cell news-card">
+            <img class="news-card-bg" src="assets/news-maersk.jpg" alt="" aria-hidden="true" />
+            <a class="news-card-link" href="news.html#maersk">
+              <span class="news-card-spacer" aria-hidden="true"></span>
+              <div class="news-card-body">
+                <span class="cell-num">Article 01 &bull; Dec 09, 2025</span>
+                <h3 class="cell-title">Maersk report: Trade &amp; logistics between Indian subcontinent and Middle East/Africa remains strong</h3>
+              </div>
+              <span class="field-label news-card-cta">Read Article &rarr;</span>
+            </a>
+          </article>
+          <article class="matrix-cell news-card">
+            <img class="news-card-bg" src="assets/news-gcc.png" alt="" aria-hidden="true" />
+            <a class="news-card-link" href="news.html#gcc-fta">
+              <span class="news-card-spacer" aria-hidden="true"></span>
+              <div class="news-card-body">
+                <span class="cell-num">Article 02 &bull; Dec 09, 2025</span>
+                <h3 class="cell-title">The Ministry of Commerce &amp; Industry, Government of India &mdash; India is pushing trade pacts / free-trade</h3>
+              </div>
+              <span class="field-label news-card-cta">Read Article &rarr;</span>
+            </a>
+          </article>
+          <article class="matrix-cell news-card">
+            <img class="news-card-bg" src="assets/news-gulftainer.jpg" alt="" aria-hidden="true" />
+            <a class="news-card-link" href="news.html#gulftainer">
+              <span class="news-card-spacer" aria-hidden="true"></span>
+              <div class="news-card-body">
+                <span class="cell-num">Article 03 &bull; Dec 09, 2025</span>
+                <h3 class="cell-title">Gulftainer launches &ldquo;India-Gulf Express (GIX)&rdquo; maritime service</h3>
+              </div>
+              <span class="field-label news-card-cta">Read Article &rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. GET A QUOTE (EXACT FORM FROM fulfilcargo.com)
+         ==================================================================== -->
+    <section class="contact-section band-white" id="quote">
+      <div class="container">
+        <div class="quote-grid">
+          <div class="quote-lead-cell">
+            <div>
+              <span class="field-label">GET A QUOTE</span>
+              <h2 class="h2-display" style="margin-top: 0.75rem;">
+                Request Your<br />Cargo Quote
+              </h2>
+            </div>
+            <p class="editorial-lead">
+              KH. No.647, Shop No.4, Ground Floor, Rangpuri, Mahipalpur, New Delhi &bull; 011 71522681 &bull; fulfilexpressdelhi@gmail.com
+            </p>
+          </div>
+
+          <form class="quote-form" id="quoteForm">
+            <div class="quote-field">
+              <label class="field-label" for="qName">Your Name</label>
+              <input class="field-control" id="qName" name="fname" type="text" required placeholder="Your Name" />
+            </div>
+            <div class="quote-field">
+              <label class="field-label" for="qPhone">Mobile</label>
+              <input class="field-control" id="qPhone" name="phone" type="tel" required placeholder="Mobile" />
+            </div>
+            <div class="quote-field">
+              <label class="field-label" for="qEmail">Email</label>
+              <input class="field-control" id="qEmail" name="email" type="email" required placeholder="Email" />
+            </div>
+            <div class="quote-field">
+              <label class="field-label" for="qSubject">Subject</label>
+              <input class="field-control" id="qSubject" name="subject" type="text" required placeholder="Subject" />
+            </div>
+            <div class="quote-field quote-field--full">
+              <label class="field-label" for="qNotes">Comments</label>
+              <input class="field-control" id="qNotes" name="comment" type="text" placeholder="Comments" />
+            </div>
+            <div class="quote-submit-row">
+              <span class="quote-feedback" id="quoteFeedback">Fulfil Express Logistics Services</span>
+              <button class="btn-red-cell" type="submit">
+                Submit <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-cell">
+        <img class="footer-brand" src="logo.png" alt="Fulfil Star Logistics" />
+        <span>KH. No.647, Shop No.4, Ground Floor, Rangpuri, Mahipalpur, New Delhi</span>
+        <span>&copy; fulfilcargo. All Rights Reserved.</span>
+      </div>
+      <div class="footer-cell">
+        <span class="field-label">Useful links</span>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+      </div>
+      <div class="footer-cell">
+        <span class="field-label">Pages</span>
+        <a href="news.html">News &amp; Updates</a>
+        <a href="careers.html">Career</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin Dashboard</a>
+      </div>
+      <div class="footer-cell">
+        <span class="field-label">Contact</span>
+        <a href="tel:01171522681">011 71522681</a>
+        <a href="mailto:fulfilexpressdelhi@gmail.com">fulfilexpressdelhi@gmail.com</a>
+        <a href="tracking.html">Track Order</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP CONNECT BUTTON -->
+  <a class="wa-float" href="https://wa.me/919847985000" target="_blank" rel="noopener" aria-label="Connect with Fulfil Express on WhatsApp">
+    <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.478-1.318.13-.33.244-.73.244-1.088 0-.058 0-.144-.03-.215-.1-.172-2.434-1.39-2.678-1.39zm-2.908 7.593c-1.747 0-3.48-.53-4.942-1.49L7.793 24.41l1.132-3.337a8.955 8.955 0 0 1-1.72-5.272c0-4.955 4.04-8.995 8.997-8.995S25.2 10.845 25.2 15.8c0 4.958-4.04 8.998-8.998 8.998zm0-19.798c-5.96 0-10.8 4.842-10.8 10.8 0 1.964.53 3.898 1.546 5.574L5 27.176l5.974-1.92a10.807 10.807 0 0 0 16.03-9.455c0-5.958-4.842-10.8-10.802-10.8z" fill-rule="evenodd"/></svg>
+    <span>Connect Us</span>
+  </a>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/three/three.module.min.js",
+      "three/addons/": "./assets/three/addons/"
+    }
+  }
+  </script>
+  <script src="store.js"></script>
+  <script src="script.js"></script>
+  <script type="module" src="container3d.js"></script>
+</body>
+</html>

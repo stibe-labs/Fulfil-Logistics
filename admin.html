@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Fulfil Express Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <nav class="nav-grid" aria-label="Admin Navigation">
+      <a class="nav-cell nav-link" href="index.html">Live Site</a>
+      <a class="nav-cell nav-link" href="news.html">News Page</a>
+      <a class="nav-cell nav-link" href="careers.html">Careers Page</a>
+      <a class="nav-cell nav-brand" href="admin.html"><img src="logo.png" alt="Fulfil Star Logistics" /></a>
+      <a class="nav-cell nav-link" href="contact.html#quote">Quote Form</a>
+      <button class="nav-cell nav-link admin-reset-nav" type="button" id="adminResetBtn">Reset Demo</button>
+      <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      <a class="nav-cell nav-cta" href="index.html">Exit Admin <span aria-hidden="true">&rarr;</span></a>
+    </nav>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Live Site</a>
+      <a href="news.html">News &amp; Updates</a>
+      <a href="careers.html">Careers Page</a>
+      <a href="contact.html#quote">Quote Form</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="admin-head-band">
+      <div class="container">
+        <div class="admin-head-row">
+          <div>
+            <span class="overlay-index">Fulfil Operations Console</span>
+            <h1 class="h2-display">Admin Dashboard</h1>
+          </div>
+          <div class="admin-head-actions">
+            <span class="admin-toast" id="adminToast" aria-live="polite">Synced with browser storage &amp; live pages.</span>
+          </div>
+        </div>
+
+        <div class="matrix-grid matrix-grid--4 admin-kpi-grid">
+          <div class="matrix-cell">
+            <span class="stat-big stat-big--red" id="kpiQuotes">0</span>
+            <span class="field-label" id="kpiQuotesSub">Quote Enquiries</span>
+          </div>
+          <div class="matrix-cell">
+            <span class="stat-big" id="kpiNews">0</span>
+            <span class="field-label" id="kpiNewsSub">News Articles</span>
+          </div>
+          <div class="matrix-cell">
+            <span class="stat-big" id="kpiCareers">0</span>
+            <span class="field-label" id="kpiCareersSub">Career Openings</span>
+          </div>
+          <div class="matrix-cell">
+            <span class="stat-big" id="kpiApps">0</span>
+            <span class="field-label" id="kpiAppsSub">Job Applications</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-workbench-band">
+      <div class="container">
+        <div class="workbench-shell">
+          <div class="workbench-tabs admin-tabs" role="tablist" aria-label="Admin Sections">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-admin-tab="quotes">
+              <span>Quotes Inbox</span>
+              <span class="tab-meta" id="tabQuotesMeta">0 Enquiries</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-admin-tab="news">
+              <span>Update News</span>
+              <span class="tab-meta" id="tabNewsMeta">0 Articles</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-admin-tab="careers">
+              <span>Upload &amp; Edit Careers</span>
+              <span class="tab-meta" id="tabCareersMeta">0 Roles</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-admin-tab="applications">
+              <span>Career Applications</span>
+              <span class="tab-meta" id="tabAppsMeta">0 Candidates</span>
+            </button>
+          </div>
+
+          <!-- 1. QUOTES INBOX PANEL -->
+          <div class="tracker-panel is-active" id="panel-quotes" role="tabpanel">
+            <div class="admin-toolbar">
+              <input class="field-control admin-search" id="quoteSearch" type="search" placeholder="Search by client name, email, phone or subject..." />
+              <select class="field-control admin-select" id="quoteFilterStatus" aria-label="Filter quote status">
+                <option value="All">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Quoted">Quoted</option>
+                <option value="Closed">Closed</option>
+              </select>
+              <button class="btn-black-cell" type="button" id="exportQuotesBtn">Export CSV</button>
+            </div>
+            <div class="admin-list" id="quotesList"></div>
+          </div>
+
+          <!-- 2. NEWS & UPDATES PANEL -->
+          <div class="tracker-panel" id="panel-news" role="tabpanel">
+            <div class="admin-split">
+              <form class="admin-editor" id="newsEditorForm">
+                <div class="admin-editor-head">
+                  <span class="cell-num" id="newsFormMode">Add News Article</span>
+                  <button class="admin-link-btn" type="button" id="newsCancelEditBtn" hidden>Cancel Edit</button>
+                </div>
+                <input type="hidden" id="newsEditId" />
+
+                <div class="admin-form-grid">
+                  <div class="admin-field">
+                    <label class="field-label" for="newsLabelInput">Category / Label</label>
+                    <input class="field-control" id="newsLabelInput" type="text" required placeholder="Article 04 / Trade Pact" />
+                  </div>
+                  <div class="admin-field">
+                    <label class="field-label" for="newsDateInput">Display Date</label>
+                    <input class="field-control" id="newsDateInput" type="text" required placeholder="Dec 03, 2026" />
+                  </div>
+                  <div class="admin-field admin-field--full">
+                    <label class="field-label" for="newsTitleInput">Headline Title</label>
+                    <input class="field-control" id="newsTitleInput" type="text" required placeholder="New freight corridor / shipping service announcement..." />
+                  </div>
+                  <div class="admin-field admin-field--full">
+                    <label class="field-label" for="newsSummaryInput">Full Article Summary</label>
+                    <textarea class="field-control admin-textarea" id="newsSummaryInput" rows="4" required placeholder="Write the full market update or trade brief shown on the News page..."></textarea>
+                  </div>
+                  <div class="admin-field">
+                    <label class="field-label" for="newsImgPreset">Background Preset</label>
+                    <select class="field-control" id="newsImgPreset">
+                      <option value="assets/news-maersk.jpg">Container Truck Highway</option>
+                      <option value="assets/news-gcc.png">GCC Trade Delegation</option>
+                      <option value="assets/news-gulftainer.jpg">Gulf Express Vessel</option>
+                      <option value="assets/about-hero-ship.webp">Deep Sea Container Ship</option>
+                      <option value="assets/services-hero-jet.webp">Air Freight Jetliner</option>
+                    </select>
+                  </div>
+                  <div class="admin-field">
+                    <label class="field-label" for="newsImgFile">Or Upload Image</label>
+                    <input class="field-control admin-file-input" id="newsImgFile" type="file" accept="image/*" />
+                  </div>
+                  <div class="admin-field admin-field--full">
+                    <label class="field-label" for="newsImgUrl">Active Image Path / URL</label>
+                    <input class="field-control" id="newsImgUrl" type="text" value="assets/news-maersk.jpg" />
+                  </div>
+                  <div class="admin-field admin-field--full admin-check-row">
+                    <label class="admin-checkbox">
+                      <input type="checkbox" id="newsFeaturedInput" checked />
+                      <span>Feature in Homepage News &amp; Updates (Top 3)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="admin-editor-foot">
+                  <button class="btn-red-cell" type="submit" id="newsSaveBtn">Publish Article <span aria-hidden="true">&rarr;</span></button>
+                </div>
+              </form>
+
+              <div class="admin-list-col">
+                <div class="admin-list-head">
+                  <span class="field-label">Published Articles (Live on Home &amp; News Pages)</span>
+                  <a class="inline-action-link" href="news.html" target="_blank">Preview News &rarr;</a>
+                </div>
+                <div class="admin-list" id="newsAdminList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. CAREERS MANAGER PANEL -->
+          <div class="tracker-panel" id="panel-careers" role="tabpanel">
+            <div class="admin-split">
+              <form class="admin-editor" id="careerEditorForm">
+                <div class="admin-editor-head">
+                  <span class="cell-num" id="careerFormMode">Upload New Career</span>
+                  <button class="admin-link-btn" type="button" id="careerCancelEditBtn" hidden>Cancel Edit</button>
+                </div>
+                <input type="hidden" id="careerEditId" />
+
+                <div class="admin-form-grid">
+                  <div class="admin-field admin-field--full">
+                    <label class="field-label" for="careerTitleInput">Job Title / Position</label>
+                    <input class="field-control" id="careerTitleInput" type="text" required placeholder="e.g., Customs Documentation Specialist" />
+                  </div>
+                  <div class="admin-field">
+                    <label class="field-label" for="careerDeptInput">Department Label</label>
+                    <input class="field-control" id="careerDeptInput" type="text" required placeholder="e.g., Client Operations" />
+                  </div>
+                  <div class="admin-field">
+                    <label class="field-label" for="careerHubInput">Location / Hub</label>
+                    <select class="field-control" id="careerHubInput">
+                      <option value="New Delhi">New Delhi</option>
+                      <option value="Bangalore">Bangalore</option>
+                      <option value="Cochin">Cochin</option>
+                      <option value="GCC / UAE">GCC / UAE</option>
+                      <option value="Remote / Multi-Hub">Remote / Multi-Hub</option>
+                    </select>
+                  </div>
+                  <div class="admin-field admin-field--full">
+                    <label class="field-label" for="careerStatusInput">Posting Status</label>
+                    <select class="field-control" id="careerStatusInput">
+                      <option value="Open">Open (Visible on Careers Page)</option>
+                      <option value="Paused">Paused (Hidden from Public)</option>
+                    </select>
+                  </div>
+                  <div class="admin-field admin-field--full">
+                    <label class="field-label" for="careerBulletsInput">Responsibilities &amp; Requirements (one bullet per line)</label>
+                    <textarea class="field-control admin-textarea" id="careerBulletsInput" rows="5" required placeholder="Manage airway bills &amp; customs clearance&#10;Coordinate with GCC hubs&#10;2+ years freight forwarding experience"></textarea>
+                  </div>
+                </div>
+
+                <div class="admin-editor-foot">
+                  <button class="btn-red-cell" type="submit" id="careerSaveBtn">Upload Career <span aria-hidden="true">&rarr;</span></button>
+                </div>
+              </form>
+
+              <div class="admin-list-col">
+                <div class="admin-list-head">
+                  <span class="field-label">Career Listings (Live on Careers Page)</span>
+                  <a class="inline-action-link" href="careers.html" target="_blank">Preview Careers &rarr;</a>
+                </div>
+                <div class="admin-list" id="careersAdminList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. CAREER APPLICATIONS PANEL -->
+          <div class="tracker-panel" id="panel-applications" role="tabpanel">
+            <div class="admin-toolbar">
+              <input class="field-control admin-search" id="appSearch" type="search" placeholder="Search candidate name, phone, email or notes..." />
+              <select class="field-control admin-select" id="appFilterRole" aria-label="Filter application role">
+                <option value="All">All Positions</option>
+              </select>
+              <select class="field-control admin-select" id="appFilterStatus" aria-label="Filter application status">
+                <option value="All">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview">Interview</option>
+                <option value="Hired">Hired</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <button class="btn-black-cell" type="button" id="exportAppsBtn">Export CSV</button>
+            </div>
+            <div class="admin-list" id="appsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
