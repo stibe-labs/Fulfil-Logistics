@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="apple-touch-icon" href="favicon.png" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body class="admin-body">
   <!-- AUTH GATE (Visible until verified by Worker session cookie) -->
@@ -43,83 +43,87 @@
     </div>
   </section>
 
-  <!-- AUTHENTICATED ADMIN DASHBOARD (No links/redirects to public site) -->
-  <div id="adminAppRoot" hidden>
-    <header class="site-header">
-      <nav class="nav-grid admin-nav-grid" aria-label="Admin Console">
-        <span class="nav-cell admin-nav-tag">Admin Console</span>
-        <button class="nav-cell nav-link admin-reset-nav" type="button" data-admin-nav="quotes">Quotes</button>
-        <button class="nav-cell nav-link admin-reset-nav" type="button" data-admin-nav="news">News</button>
-        <div class="nav-cell nav-brand"><img src="logo.png" alt="Fulfil Star Logistics" /></div>
-        <button class="nav-cell nav-link admin-reset-nav" type="button" data-admin-nav="careers">Careers</button>
-        <button class="nav-cell nav-link admin-reset-nav" type="button" id="adminResetBtn">Reset Demo</button>
-        <button class="mobile-menu-btn" type="button" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
-        <button class="nav-cell nav-cta admin-logout-cta" type="button" id="adminLogoutBtn">Sign Out</button>
-      </nav>
-      <div class="mobile-drawer" id="mobileDrawer">
-        <button class="admin-drawer-btn" type="button" data-admin-nav="quotes">Quotes Inbox</button>
-        <button class="admin-drawer-btn" type="button" data-admin-nav="news">Update News</button>
-        <button class="admin-drawer-btn" type="button" data-admin-nav="careers">Careers Manager</button>
-        <button class="admin-drawer-btn" type="button" data-admin-nav="applications">Career Applications</button>
+  <!-- AUTHENTICATED ADMIN DASHBOARD (Sidebar Layout, Zero Website Links) -->
+  <div class="admin-shell" id="adminAppRoot" hidden>
+    <div class="admin-sidebar-backdrop" id="adminSidebarBackdrop" aria-hidden="true"></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Sidebar">
+      <div class="admin-sidebar-brand">
+        <img class="admin-sidebar-logo" src="logo.png" alt="Fulfil Star Logistics" />
+        <span class="cell-num">Operations Console</span>
       </div>
-    </header>
+
+      <nav class="admin-side-nav" role="tablist" aria-label="Admin Sections">
+        <button class="admin-side-btn is-active" type="button" role="tab" aria-selected="true" data-admin-tab="quotes">
+          <span class="admin-side-label">01 &bull; Quotes Inbox</span>
+          <span class="admin-side-meta" id="tabQuotesMeta">0 Enquiries</span>
+        </button>
+        <button class="admin-side-btn" type="button" role="tab" aria-selected="false" data-admin-tab="news">
+          <span class="admin-side-label">02 &bull; Update News</span>
+          <span class="admin-side-meta" id="tabNewsMeta">0 Articles</span>
+        </button>
+        <button class="admin-side-btn" type="button" role="tab" aria-selected="false" data-admin-tab="careers">
+          <span class="admin-side-label">03 &bull; Upload &amp; Edit Careers</span>
+          <span class="admin-side-meta" id="tabCareersMeta">0 Roles</span>
+        </button>
+        <button class="admin-side-btn" type="button" role="tab" aria-selected="false" data-admin-tab="applications">
+          <span class="admin-side-label">04 &bull; Career Applications</span>
+          <span class="admin-side-meta" id="tabAppsMeta">0 Candidates</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <div class="admin-sidebar-utils">
+          <button class="admin-btn-ghost admin-btn-block" type="button" id="adminRefreshBtn">Sync Now</button>
+          <button class="admin-btn-ghost admin-btn-block" type="button" id="adminResetBtn">Reset Demo</button>
+        </div>
+        <button class="btn-red-cell admin-logout-btn" type="button" id="adminLogoutBtn">Sign Out <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </aside>
 
     <main class="admin-main">
+      <div class="admin-mobile-bar">
+        <button class="admin-mobile-toggle" type="button" id="adminSidebarToggle" aria-expanded="false" aria-controls="adminSidebar">Menu</button>
+        <img class="admin-sidebar-logo" src="logo.png" alt="Fulfil Star Logistics" />
+        <span class="cell-num">Admin</span>
+      </div>
+
       <section class="admin-head-band">
-        <div class="container">
+        <div class="admin-wrap">
           <div class="admin-head-row">
             <div>
               <span class="overlay-index">Fulfil Operations Console</span>
-              <h1 class="h2-display">Admin Dashboard</h1>
+              <h1 class="h2-display" id="adminViewTitle">Quotes Inbox</h1>
             </div>
             <div class="admin-head-actions">
-              <button class="admin-btn-ghost" type="button" id="adminRefreshBtn">Sync Now</button>
               <span class="admin-toast" id="adminToast" aria-live="polite">Connected to secure Cloudflare KV store.</span>
             </div>
           </div>
 
           <div class="matrix-grid matrix-grid--4 admin-kpi-grid">
-            <div class="matrix-cell">
+            <button class="matrix-cell admin-kpi-btn" type="button" data-admin-tab-jump="quotes">
               <span class="stat-big stat-big--red" id="kpiQuotes">0</span>
               <span class="field-label" id="kpiQuotesSub">Quote Enquiries</span>
-            </div>
-            <div class="matrix-cell">
+            </button>
+            <button class="matrix-cell admin-kpi-btn" type="button" data-admin-tab-jump="news">
               <span class="stat-big" id="kpiNews">0</span>
               <span class="field-label" id="kpiNewsSub">News Articles</span>
-            </div>
-            <div class="matrix-cell">
+            </button>
+            <button class="matrix-cell admin-kpi-btn" type="button" data-admin-tab-jump="careers">
               <span class="stat-big" id="kpiCareers">0</span>
               <span class="field-label" id="kpiCareersSub">Career Openings</span>
-            </div>
-            <div class="matrix-cell">
+            </button>
+            <button class="matrix-cell admin-kpi-btn" type="button" data-admin-tab-jump="applications">
               <span class="stat-big" id="kpiApps">0</span>
               <span class="field-label" id="kpiAppsSub">Job Applications</span>
-            </div>
+            </button>
           </div>
         </div>
       </section>
 
       <section class="admin-workbench-band">
-        <div class="container">
+        <div class="admin-wrap">
           <div class="workbench-shell">
-            <div class="workbench-tabs admin-tabs" role="tablist" aria-label="Admin Sections">
-              <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-admin-tab="quotes">
-                <span>Quotes Inbox</span>
-                <span class="tab-meta" id="tabQuotesMeta">0 Enquiries</span>
-              </button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-admin-tab="news">
-                <span>Update News</span>
-                <span class="tab-meta" id="tabNewsMeta">0 Articles</span>
-              </button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-admin-tab="careers">
-                <span>Upload &amp; Edit Careers</span>
-                <span class="tab-meta" id="tabCareersMeta">0 Roles</span>
-              </button>
-              <button class="tab-btn" type="button" role="tab" aria-selected="false" data-admin-tab="applications">
-                <span>Career Applications</span>
-                <span class="tab-meta" id="tabAppsMeta">0 Candidates</span>
-              </button>
-            </div>
 
             <!-- 1. QUOTES INBOX PANEL -->
             <div class="tracker-panel is-active" id="panel-quotes" role="tabpanel">
@@ -299,25 +303,34 @@
 
   const esc = Store.escapeHTML;
 
-  // Mobile Menu Drawer + Top Nav Tab Switchers
-  const menuBtn = document.getElementById('mobileMenuBtn');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  if (menuBtn && mobileDrawer) {
-    menuBtn.addEventListener('click', () => {
-      const open = mobileDrawer.classList.toggle('is-open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
+  // Sidebar Mobile Drawer + View Switchers
+  const sidebarEl = document.getElementById('adminSidebar');
+  const sidebarToggleBtn = document.getElementById('adminSidebarToggle');
+  const sidebarBackdrop = document.getElementById('adminSidebarBackdrop');
+  const viewTitleEl = document.getElementById('adminViewTitle');
+  const VIEW_TITLES = {
+    quotes: 'Quotes Inbox',
+    news: 'Update News',
+    careers: 'Upload & Edit Careers',
+    applications: 'Career Applications',
+  };
+
+  function closeMobileSidebar() {
+    if (sidebarEl) sidebarEl.classList.remove('is-open');
+    if (sidebarBackdrop) sidebarBackdrop.classList.remove('is-open');
+    if (sidebarToggleBtn) sidebarToggleBtn.setAttribute('aria-expanded', 'false');
   }
 
-  document.querySelectorAll('[data-admin-nav]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      switchTab(btn.dataset.adminNav);
-      if (mobileDrawer) {
-        mobileDrawer.classList.remove('is-open');
-        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-      }
+  if (sidebarToggleBtn && sidebarEl) {
+    sidebarToggleBtn.addEventListener('click', () => {
+      const open = sidebarEl.classList.toggle('is-open');
+      if (sidebarBackdrop) sidebarBackdrop.classList.toggle('is-open', open);
+      sidebarToggleBtn.setAttribute('aria-expanded', String(open));
     });
-  });
+  }
+  if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+  }
 
   const toastEl = document.getElementById('adminToast');
   let toastTimer = null;
@@ -347,10 +360,18 @@
     Object.entries(panels).forEach(([key, el]) => {
       if (el) el.classList.toggle('is-active', key === name);
     });
+    if (viewTitleEl && VIEW_TITLES[name]) {
+      viewTitleEl.textContent = VIEW_TITLES[name];
+    }
+    closeMobileSidebar();
   }
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.adminTab));
+  });
+
+  document.querySelectorAll('[data-admin-tab-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.adminTabJump));
   });
 
   // KPIs
@@ -854,7 +875,7 @@
     }
     if (appRoot) {
       appRoot.hidden = false;
-      appRoot.style.display = 'block';
+      appRoot.style.display = '';
     }
     resetNewsForm();
     resetCareerForm();

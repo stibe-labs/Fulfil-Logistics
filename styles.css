@@ -3087,37 +3087,166 @@ textarea {
   font-weight: 500;
 }
 
-.admin-logout-cta {
-  border: none;
-  font: inherit;
-  cursor: pointer;
+.admin-shell {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  min-height: 100vh;
 }
 
-.admin-drawer-btn {
+.admin-sidebar-backdrop {
+  display: none;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: var(--color-surface-white);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  overflow-y: auto;
+}
+
+.admin-sidebar-brand {
+  padding: 1.5rem 1.35rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.admin-sidebar-logo {
+  height: 30px;
+  width: auto;
+}
+
+.admin-side-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-side-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
   width: 100%;
-  text-align: left;
-  padding: 0.9rem 1.25rem;
+  padding: 1.05rem 1.35rem;
   background: var(--color-surface-white);
   border: none;
   border-bottom: 1px solid var(--color-border);
+  border-left: 3px solid transparent;
   font: inherit;
-  font-size: var(--text-nav);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-side-btn:hover {
+  background: var(--color-surface-gray);
+}
+
+.admin-side-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
   color: var(--color-ink);
+  letter-spacing: -0.015em;
+}
+
+.admin-side-meta {
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-side-btn.is-active {
+  background: var(--color-ink);
+  border-left-color: var(--color-red);
+}
+
+.admin-side-btn.is-active .admin-side-label {
+  color: var(--color-surface-white);
+}
+
+.admin-side-btn.is-active .admin-side-meta {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.admin-sidebar-foot {
+  margin-top: auto;
+  padding: 1.25rem 1.35rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: var(--color-surface-gray);
+}
+
+.admin-sidebar-utils {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.admin-btn-block {
+  width: 100%;
+  text-align: center;
+}
+
+.admin-logout-btn {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+}
+
+.admin-mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.25rem;
+  background: var(--color-surface-white);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.admin-mobile-toggle {
+  padding: 0.42rem 0.85rem;
+  background: var(--color-ink);
+  color: var(--color-surface-white);
+  border: none;
+  font: inherit;
+  font-size: var(--text-micro);
+  font-weight: 500;
   cursor: pointer;
 }
 
-.admin-reset-nav {
-  background: transparent;
-  border-top: none;
-  border-bottom: none;
-  border-left: none;
-  font: inherit;
-  cursor: pointer;
+.admin-wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .admin-main {
-  padding-top: var(--nav-height);
+  padding-top: 0;
   padding-bottom: 4rem;
+  min-width: 0;
+}
+
+.admin-kpi-btn {
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  border-top: none;
+  border-left: none;
+}
+
+.admin-kpi-btn:hover {
+  background: var(--color-surface-gray);
 }
 
 .admin-head-band {
@@ -3461,6 +3590,37 @@ textarea {
 }
 
 @media (max-width: 960px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-mobile-bar {
+    display: flex;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(290px, 84vw);
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.14);
+  }
+
+  .admin-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.42);
+    z-index: 35;
+  }
+
   .admin-split {
     grid-template-columns: 1fr;
   }
@@ -3468,10 +3628,6 @@ textarea {
   .admin-editor {
     border-right: none;
     border-bottom: 1px solid var(--color-border);
-  }
-
-  .admin-tabs {
-    grid-template-columns: 1fr 1fr;
   }
 
   .admin-row-card {
