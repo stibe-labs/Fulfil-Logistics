@@ -909,59 +909,94 @@ textarea {
 
 @media (max-width: 960px) {
   .cap-runway {
-    height: auto;
+    height: calc(100vh - var(--nav-height) + 2600px);
   }
 
   .cap-sticky {
-    position: relative;
-    top: 0;
-    height: auto;
-    overflow: visible;
-    padding-block: 3.5rem;
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100vh - var(--nav-height));
+    overflow: hidden;
+    padding-block: 0;
   }
 
   .cap-shell {
-    height: auto;
-    padding-block: 0;
-    gap: 2rem;
+    height: 100%;
+    padding-top: 0.75rem;
+    padding-bottom: 1rem;
+    gap: 0.5rem;
+    justify-content: flex-start;
   }
 
   .cap-topbar {
     grid-template-columns: 1fr;
     align-items: start;
+    gap: 0.5rem;
+    padding-bottom: 0.65rem;
   }
 
-  .cap-cable-seam,
-  .cap-progress-row,
-  .cap-crane-col {
+  .cap-heading-group .overlay-index {
+    margin-bottom: 0.25rem;
+  }
+
+  .cap-heading-group .h2-display {
+    font-size: clamp(1.35rem, 5.5vw, 1.85rem);
+  }
+
+  .cap-meta-group {
+    gap: 0.45rem;
+  }
+
+  .cap-meta-group .editorial-lead {
     display: none;
   }
 
+  .cap-progress-row {
+    gap: 0.5rem;
+  }
+
+  .cap-step-track {
+    width: 56px;
+  }
+
+  .cap-pip {
+    padding: 0.16rem 0.34rem;
+    font-size: 0.625rem;
+  }
+
   .cap-stage {
-    grid-template-columns: 1fr;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .cap-crane-col {
+    width: 100%;
+    height: clamp(165px, 28vh, 240px);
+  }
+
+  .cap-swing-pivot img {
+    max-height: clamp(160px, 27vh, 230px);
   }
 
   .cap-cards-col {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    width: 100%;
+    min-height: clamp(170px, 28vh, 215px);
   }
 
-  .cap-detail-card,
-  .cap-detail-card.is-above,
-  .cap-detail-card.is-below {
-    position: static;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
+  .cap-detail-card {
+    padding: 1rem 1.15rem;
+    gap: 0.45rem;
   }
-}
 
-@media (max-width: 640px) {
-  .cap-cards-col {
-    grid-template-columns: 1fr;
+  .cap-card-title {
+    font-size: clamp(1.1rem, 4.5vw, 1.35rem);
+  }
+
+  .cap-card-desc {
+    font-size: 0.8125rem;
+    line-height: 1.42;
   }
 }
 
