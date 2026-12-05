@@ -537,29 +537,60 @@ textarea {
 
 @media (max-width: 960px) {
   .why-port-runway {
-    height: auto;
+    height: calc(100vh - var(--nav-height) + 1500px);
   }
 
   .why-port-sticky {
-    position: relative;
-    top: 0;
-    height: auto;
-    padding-block: 4rem;
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100vh - var(--nav-height));
+    padding-block: 1.5rem;
   }
 
   .why-port-stage {
     grid-template-columns: 1fr;
+    gap: 1.35rem;
+    align-content: center;
+  }
+
+  .why-port-left .h2-display {
+    font-size: clamp(1.55rem, 6vw, 2.15rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .why-port-left .editorial-lead {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .why-step-bar {
+    margin-top: 1rem;
+  }
+
+  .why-port-grid {
+    display: block;
+    position: relative;
+    min-height: 170px;
   }
 
   .why-port-card {
-    opacity: 1;
-    transform: none;
+    position: absolute;
+    inset: 0;
+    padding: 1.2rem 1.25rem;
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    pointer-events: none;
   }
-}
 
-@media (max-width: 600px) {
-  .why-port-grid {
-    grid-template-columns: 1fr;
+  .why-port-card.is-visible {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+
+  .why-port-card.is-current {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
   }
 }
 
