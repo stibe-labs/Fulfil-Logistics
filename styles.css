@@ -2972,6 +2972,7 @@ textarea {
   .tracker-steps,
   .matrix-grid,
   .matrix-grid--3,
+  .matrix-grid--3:not(.features-cascade),
   .matrix-grid--4,
   .matrix-grid--5,
   .matrix-grid--6,
