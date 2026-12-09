@@ -77,6 +77,67 @@ textarea {
 }
 
 /* ==========================================================================
+   MINIMAL WHITE PRELOADER (HERO VIDEO FRAME PRELOAD)
+   ========================================================================== */
+
+html.is-preloading {
+  overflow: hidden;
+}
+
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-surface-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+}
+
+.site-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-preloader-word {
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 1.3vw, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.site-preloader-track {
+  width: 96px;
+  height: 1px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.site-preloader-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-red);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.12s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader {
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+  }
+}
+
+/* ==========================================================================
    EXPOSED HAIRLINE BENTO NAVBAR (5-COLUMN SWISS GRID)
    ========================================================================== */
 

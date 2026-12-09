@@ -412,12 +412,13 @@
   }
 
   function createScrollFrameScrubber(opts) {
-    const { containerEl, canvasEl, folder, totalFrames, getProgress, onProgress } = opts;
+    const { containerEl, canvasEl, folder, totalFrames, getProgress, onProgress, onLoadProgress } = opts;
     if (!containerEl || !canvasEl) return null;
 
     const ctx = canvasEl.getContext('2d', { alpha: false });
     const frames = new Array(totalFrames);
     const started = new Uint8Array(totalFrames);
+    let loadedCount = 0;
     let currentFrame = 0;
     let targetFrame = 0;
     let lastSource = null;
@@ -504,10 +505,17 @@
 
     function storeDecoded(i, src) {
       frames[i] = src;
+      loadedCount++;
+      if (onLoadProgress) onLoadProgress(loadedCount, totalFrames);
       const nearest = Math.round(currentFrame);
       if ((i === 0 && !lastSource) || i === nearest) {
         drawFrame(nearest);
       }
+    }
+
+    function markLoadFailed() {
+      loadedCount++;
+      if (onLoadProgress) onLoadProgress(loadedCount, totalFrames);
     }
 
     function loadFrame(i, onFinish) {
@@ -536,6 +544,7 @@
         }
       };
       img.onerror = () => {
+        markLoadFailed();
         if (onFinish) onFinish();
       };
       img.src = framePath(i);
@@ -574,10 +583,35 @@
   }
 
   // ========================================================================
-  // HOME HERO (index.html) — 3-SCROLL CONTAINER VIDEO (68 FRAMES)
+  // HOME HERO (index.html) — 3-SCROLL CONTAINER VIDEO (68 FRAMES) + PRELOADER
   // ========================================================================
+  const sitePreloader = document.getElementById('sitePreloader');
+  const sitePreloaderFill = document.getElementById('sitePreloaderFill');
   const homeHeroRunway = document.getElementById('homeHeroRunway');
   const homeHeroCanvas = document.getElementById('homeHeroCanvas');
+
+  let dismissPreloader = null;
+  if (sitePreloader) {
+    const loadStart = Date.now();
+    let preloaderDone = false;
+    document.documentElement.classList.add('is-preloading');
+
+    dismissPreloader = () => {
+      if (preloaderDone) return;
+      preloaderDone = true;
+      if (sitePreloaderFill) sitePreloaderFill.style.transform = 'scaleX(1)';
+      const elapsed = Date.now() - loadStart;
+      const minShow = prefersReduced ? 120 : 380;
+      const waitMs = Math.max(0, minShow - elapsed);
+      window.setTimeout(() => {
+        sitePreloader.classList.add('is-done');
+        document.documentElement.classList.remove('is-preloading');
+      }, waitMs);
+    };
+
+    // Safety fallback so slow networks never stall the page
+    window.setTimeout(dismissPreloader, 4500);
+  }
 
   if (homeHeroRunway && homeHeroCanvas) {
     const homeHeroSticky = homeHeroRunway.querySelector('.home-hero-sticky');
@@ -597,7 +631,18 @@
         const rect = homeHeroRunway.getBoundingClientRect();
         return -rect.top / getHomeTravel();
       },
+      onLoadProgress: (loaded, total) => {
+        const ratio = Math.min(1, loaded / Math.max(1, total));
+        if (sitePreloaderFill) {
+          sitePreloaderFill.style.transform = `scaleX(${ratio.toFixed(3)})`;
+        }
+        if (loaded >= total && dismissPreloader) {
+          dismissPreloader();
+        }
+      },
     });
+  } else if (dismissPreloader) {
+    dismissPreloader();
   }
 
   // ========================================================================
