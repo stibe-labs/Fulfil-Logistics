@@ -16,8 +16,9 @@
 <body>
 
   <!-- TOP EXPOSED HAIRLINE GRID NAVBAR -->
-  <header class="site-header">
+  <header class="site-header site-header--hero-overlay is-nav-collapsed">
     <nav class="nav-grid" aria-label="Primary Navigation">
+      <a class="nav-cell nav-link is-current" href="index.html">Home</a>
       <a class="nav-cell nav-link" href="about.html">About</a>
       <a class="nav-cell nav-link" href="services.html">Services</a>
       <a class="nav-cell nav-link" href="news.html">News &amp; Updates</a>
@@ -32,6 +33,7 @@
       <a class="nav-cell nav-cta" href="tracking.html">Track Order <span aria-hidden="true">&rarr;</span></a>
     </nav>
     <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="services.html">Services</a>
       <a href="news.html">News &amp; Updates</a>
@@ -43,29 +45,38 @@
 
   <main id="top">
     <!-- ====================================================================
-         1. BANNER / HERO AREA (OVERLAPPED BY SUSPENDED CONTAINER)
+         1. BANNER / HERO AREA — 3-SCROLL CONTAINER VIDEO + CENTERED HEADING
          ==================================================================== -->
-    <section class="hero">
-      <div class="hero-cable-seam" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-stage">
-          <h1 class="hero-title">
-            Fast, Safe &amp; Reliable<br />Cargo Services
-          </h1>
-          <div class="hero-cutout-wrap">
-            <div class="hero-swing-pivot" id="heroSwingPivot">
-              <img
-                class="hero-cutout-img"
-                data-parallax="0.14"
-                src="assets/hero-container.png"
-                alt="Suspended red shipping container overlapping Fulfil headline"
-              />
+    <section class="about-zoom-runway home-hero-runway" id="homeHeroRunway">
+      <div class="about-zoom-sticky home-hero-sticky">
+        <canvas class="home-hero-canvas" id="homeHeroCanvas" aria-hidden="true"></canvas>
+        <div class="about-zoom-scrim about-zoom-scrim--home" aria-hidden="true"></div>
+
+        <div class="container about-zoom-inner">
+          <div class="about-zoom-center">
+            <h1 class="hero-title about-zoom-title home-hero-title">
+              Fast, Safe &amp; Reliable<br />Cargo Services
+            </h1>
+          </div>
+
+          <div class="hero-meta-strip about-zoom-meta">
+            <span>011 71522681 &bull; fulfilexpressdelhi@gmail.com &bull; Mon - Sun: 10.00 am - 5.30 pm</span>
+            <div class="subpage-pills">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="services.html">Services</a>
+              <a href="news.html">News &amp; Updates</a>
+              <a href="careers.html">Career</a>
+              <a href="contact.html">Contact</a>
             </div>
-            <div class="hero-container-hitbox" id="heroContainerHitbox" aria-hidden="true"></div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="split-intro" style="padding-top: clamp(3.5rem, 6vw, 5.5rem); padding-bottom: 2rem; align-items: center;">
+    <section class="band-gray band-border" aria-label="Express Overview and AWB Tracking">
+      <div class="container">
+        <div class="split-intro" style="padding-top: calc(var(--nav-height) + clamp(2.25rem, 4.5vw, 3.5rem)); padding-bottom: clamp(2.5rem, 4.5vw, 3.5rem); align-items: center;">
           <div>
             <p class="editorial-lead">
               Fulfil Express provides simple, secure and affordable logistics solutions including air cargo, sea freight, courier, packing and door-to-door delivery across GCC and other countries.
@@ -86,18 +97,6 @@
               </button>
             </div>
           </form>
-        </div>
-
-        <div class="hero-meta-strip" style="margin-top: 1rem;">
-          <span>011 71522681 &bull; fulfilexpressdelhi@gmail.com &bull; Mon - Sun: 10.00 am - 5.30 pm</span>
-          <div class="subpage-pills">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
-            <a href="news.html">News &amp; Updates</a>
-            <a href="careers.html">Career</a>
-            <a href="contact.html">Contact</a>
-          </div>
         </div>
       </div>
     </section>

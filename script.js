@@ -23,6 +23,37 @@
     });
   }
 
+  // Hide navbar links during hero video scroll (borderless logo only); reveal once reaching next section
+  const siteHeader = document.querySelector('.site-header--hero-overlay');
+  const nextSectionEl = document.querySelector('main > section:nth-of-type(2)');
+
+  if (siteHeader && nextSectionEl) {
+    let navScrollTick = false;
+    const syncNavReveal = () => {
+      navScrollTick = false;
+      const headerH = siteHeader.offsetHeight || 54;
+      const inNextOrBeyond = nextSectionEl.getBoundingClientRect().top <= headerH + 4;
+      siteHeader.classList.toggle('is-nav-collapsed', !inNextOrBeyond);
+      if (!inNextOrBeyond && mobileDrawer && menuBtn && mobileDrawer.classList.contains('is-open')) {
+        mobileDrawer.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!navScrollTick) {
+          navScrollTick = true;
+          window.requestAnimationFrame(syncNavReveal);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', syncNavReveal, { passive: true });
+    syncNavReveal();
+  }
+
   const Store = window.FulfilStore;
   const esc = Store ? Store.escapeHTML : (s) => String(s || '');
 
@@ -350,17 +381,47 @@
   }
 
   // ========================================================================
-  // SHARED SCROLL FRAME-BY-FRAME VIDEO CANVAS SCRUBBER
+  // SHARED SCROLL FRAME-BY-FRAME VIDEO CANVAS SCRUBBER (PRE-DECODED GPU BITMAPS)
   // ========================================================================
+  function buildProgressiveOrder(total) {
+    const order = [];
+    const seen = new Uint8Array(total);
+    const push = (i) => {
+      if (i >= 0 && i < total && !seen[i]) {
+        seen[i] = 1;
+        order.push(i);
+      }
+    };
+    push(0);
+    push(total - 1);
+    const segments = [[0, total - 1]];
+    while (segments.length > 0) {
+      const next = [];
+      for (let s = 0; s < segments.length; s++) {
+        const [lo, hi] = segments[s];
+        if (hi - lo <= 1) continue;
+        const mid = (lo + hi) >> 1;
+        push(mid);
+        if (mid - lo > 1) next.push([lo, mid]);
+        if (hi - mid > 1) next.push([mid, hi]);
+      }
+      segments.length = 0;
+      for (let s = 0; s < next.length; s++) segments.push(next[s]);
+    }
+    return order;
+  }
+
   function createScrollFrameScrubber(opts) {
     const { containerEl, canvasEl, folder, totalFrames, getProgress, onProgress } = opts;
     if (!containerEl || !canvasEl) return null;
 
     const ctx = canvasEl.getContext('2d', { alpha: false });
     const frames = new Array(totalFrames);
+    const started = new Uint8Array(totalFrames);
     let currentFrame = 0;
     let targetFrame = 0;
-    let lastDrawn = -1;
+    let lastSource = null;
+    let lastStepTs = 0;
     let rafId = null;
     let scrollTicking = false;
 
@@ -377,53 +438,52 @@
       if (canvasEl.width !== w || canvasEl.height !== h) {
         canvasEl.width = w;
         canvasEl.height = h;
-        lastDrawn = -1;
+        lastSource = null;
       }
     }
 
     function findAvailableFrame(idx) {
-      if (frames[idx] && frames[idx].complete && frames[idx].naturalWidth > 0) {
-        return frames[idx];
-      }
+      if (frames[idx]) return frames[idx];
       for (let offset = 1; offset < totalFrames; offset++) {
-        if (idx - offset >= 0 && frames[idx - offset]?.complete && frames[idx - offset].naturalWidth > 0) {
-          return frames[idx - offset];
-        }
-        if (idx + offset < totalFrames && frames[idx + offset]?.complete && frames[idx + offset].naturalWidth > 0) {
-          return frames[idx + offset];
-        }
+        if (idx - offset >= 0 && frames[idx - offset]) return frames[idx - offset];
+        if (idx + offset < totalFrames && frames[idx + offset]) return frames[idx + offset];
       }
       return null;
     }
 
     function drawFrame(idx) {
-      if (!ctx || idx === lastDrawn) return;
-      const img = findAvailableFrame(idx);
-      if (!img) return;
+      if (!ctx) return;
+      const src = findAvailableFrame(idx);
+      if (!src || src === lastSource) return;
 
       const cw = canvasEl.width;
       const ch = canvasEl.height;
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
+      const iw = src.naturalWidth || src.width;
+      const ih = src.naturalHeight || src.height;
+      if (!iw || !ih) return;
+
       const scale = Math.max(cw / iw, ch / ih);
       const dw = iw * scale;
       const dh = ih * scale;
       const dx = (cw - dw) * 0.5;
       const dy = (ch - dh) * 0.5;
 
-      ctx.drawImage(img, dx, dy, dw, dh);
-      lastDrawn = idx;
+      ctx.drawImage(src, dx, dy, dw, dh);
+      lastSource = src;
     }
 
-    function stepVideo() {
+    function stepVideo(now) {
+      const dt = lastStepTs ? Math.min(0.05, Math.max(0.004, (now - lastStepTs) / 1000)) : 0.016;
+      lastStepTs = now;
       const diff = targetFrame - currentFrame;
-      if (Math.abs(diff) < 0.08) {
+      if (Math.abs(diff) < 0.06) {
         currentFrame = targetFrame;
         drawFrame(Math.round(currentFrame));
         rafId = null;
+        lastStepTs = 0;
         return;
       }
-      currentFrame += diff * 0.2;
+      currentFrame += diff * (1 - Math.exp(-16 * dt));
       drawFrame(Math.round(currentFrame));
       rafId = window.requestAnimationFrame(stepVideo);
     }
@@ -434,43 +494,61 @@
       targetFrame = p * (totalFrames - 1);
       if (onProgress) onProgress(p);
       if (!rafId) {
+        lastStepTs = 0;
         rafId = window.requestAnimationFrame(stepVideo);
       }
     }
 
-    let nextQueueIdx = 0;
+    const loadOrder = buildProgressiveOrder(totalFrames);
+    let queueCursor = 0;
+
+    function storeDecoded(i, src) {
+      frames[i] = src;
+      const nearest = Math.round(currentFrame);
+      if ((i === 0 && !lastSource) || i === nearest) {
+        drawFrame(nearest);
+      }
+    }
+
     function loadFrame(i, onFinish) {
-      if (frames[i]) {
+      if (started[i]) {
         if (onFinish) onFinish();
         return;
       }
+      started[i] = 1;
       const img = new Image();
       img.decoding = 'async';
       img.onload = () => {
-        if (i === 0 && lastDrawn === -1) drawFrame(0);
-        if (onFinish) onFinish();
+        if (window.createImageBitmap) {
+          window
+            .createImageBitmap(img)
+            .then((bm) => {
+              storeDecoded(i, bm);
+              if (onFinish) onFinish();
+            })
+            .catch(() => {
+              storeDecoded(i, img);
+              if (onFinish) onFinish();
+            });
+        } else {
+          storeDecoded(i, img);
+          if (onFinish) onFinish();
+        }
       };
       img.onerror = () => {
         if (onFinish) onFinish();
       };
       img.src = framePath(i);
-      frames[i] = img;
     }
 
     function pumpQueue() {
-      while (nextQueueIdx < totalFrames && frames[nextQueueIdx]) {
-        nextQueueIdx++;
-      }
-      if (nextQueueIdx >= totalFrames) return;
-      const idx = nextQueueIdx++;
+      if (queueCursor >= loadOrder.length) return;
+      const idx = loadOrder[queueCursor++];
       loadFrame(idx, pumpQueue);
     }
 
     sizeCanvas();
-    loadFrame(0);
-    loadFrame(Math.floor(totalFrames / 2));
-    loadFrame(totalFrames - 1);
-    for (let c = 0; c < 4; c++) pumpQueue();
+    for (let c = 0; c < 6; c++) pumpQueue();
 
     window.addEventListener(
       'scroll',
@@ -486,12 +564,40 @@
       'resize',
       () => {
         sizeCanvas();
+        lastSource = null;
         drawFrame(Math.round(currentFrame));
         updateTargetFromScroll();
       },
       { passive: true }
     );
     updateTargetFromScroll();
+  }
+
+  // ========================================================================
+  // HOME HERO (index.html) — 3-SCROLL CONTAINER VIDEO (68 FRAMES)
+  // ========================================================================
+  const homeHeroRunway = document.getElementById('homeHeroRunway');
+  const homeHeroCanvas = document.getElementById('homeHeroCanvas');
+
+  if (homeHeroRunway && homeHeroCanvas) {
+    const homeHeroSticky = homeHeroRunway.querySelector('.home-hero-sticky');
+    const getHomeTravel = () => {
+      const runwayH = homeHeroRunway.offsetHeight || window.innerHeight;
+      const stickyH = homeHeroSticky ? homeHeroSticky.offsetHeight : window.innerHeight;
+      return Math.max(1, runwayH - stickyH);
+    };
+
+    createScrollFrameScrubber({
+      containerEl: homeHeroRunway,
+      canvasEl: homeHeroCanvas,
+      folder: 'assets/hero-frames',
+      totalFrames: 68,
+      getProgress: () => {
+        if (prefersReduced) return 0;
+        const rect = homeHeroRunway.getBoundingClientRect();
+        return -rect.top / getHomeTravel();
+      },
+    });
   }
 
   // ========================================================================
