@@ -90,7 +90,7 @@ textarea {
 
 .nav-grid {
   display: grid;
-  grid-template-columns: 10% 10% 13.5% 1fr 10% 10% 13.5%;
+  grid-template-columns: 1fr 10% 10% 13.5% 10% 10% 13.5%;
   height: var(--nav-height);
   width: 100%;
 }
@@ -124,12 +124,14 @@ textarea {
 }
 
 .nav-brand {
+  order: -1;
   gap: 0.65rem;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-left: var(--container-pad);
 }
 
 .nav-brand img {
-  height: 30px;
+  height: 36px;
   width: auto;
   object-fit: contain;
 }
@@ -2883,7 +2885,7 @@ textarea {
 
 .wa-float {
   position: fixed;
-  left: 1.25rem;
+  right: 1.25rem;
   bottom: 1.25rem;
   z-index: 95;
   display: inline-flex;
@@ -2922,7 +2924,7 @@ textarea {
 
 @media (max-width: 1024px) {
   .nav-grid {
-    grid-template-columns: 9.5% 10% 14.5% 1fr 10% 10% 14%;
+    grid-template-columns: 1fr 9.5% 10% 14.5% 10% 10% 14%;
   }
 
   .calc-grid {
@@ -3079,7 +3081,7 @@ textarea {
   }
 
   .wa-float {
-    left: 0.75rem;
+    right: 0.75rem;
     bottom: 0.75rem;
     padding: 0.6rem 0.9rem;
   }
