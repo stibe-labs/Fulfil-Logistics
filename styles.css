@@ -3137,9 +3137,29 @@ html.is-preloading {
 
 @media (max-width: 720px) {
 
+  .block-section,
+  .service-band {
+    padding-block: 2.25rem;
+  }
+
+  .advantages-section {
+    padding-top: 2rem;
+    padding-bottom: 2.25rem;
+  }
+
   .split-intro {
     grid-template-columns: 1fr;
-    padding-top: 4rem;
+    padding-top: 1.75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .split-intro--flush {
+    padding-top: 0;
+  }
+
+  .home-overview-intro {
+    padding-top: 2.25rem !important;
+    padding-bottom: 2rem !important;
   }
 
   .hero-cutout-wrap {
