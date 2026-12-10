@@ -3215,6 +3215,19 @@ html.is-preloading {
     bottom: 0.75rem;
     padding: 0.6rem 0.9rem;
   }
+
+  .matrix-grid.feedback-carousel {
+    display: grid;
+    grid-template-columns: 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .matrix-grid.feedback-carousel > .matrix-cell {
+    grid-area: 1 / 1;
+    border-right: none;
+    will-change: transform;
+  }
 }
 
 

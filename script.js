@@ -1726,4 +1726,75 @@
       updateHeroZoomFromScroll();
     });
   }
+
+  // ========================================================================
+  // MOBILE FEEDBACK CAROUSEL — 1 CARD AT A TIME, SLIDE FROM RIGHT EVERY 3S
+  // ========================================================================
+  const feedbackCarousel = document.getElementById('feedbackCarousel');
+  if (feedbackCarousel) {
+    const cards = Array.from(feedbackCarousel.children);
+    if (cards.length > 1) {
+      const mobileQuery = window.matchMedia('(max-width: 720px)');
+      const SLIDE_TRANSITION = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+      let activeIdx = 0;
+      let timerId = null;
+
+      const clearInlineStyles = () => {
+        cards.forEach((card) => {
+          card.style.transition = '';
+          card.style.transform = '';
+          card.style.zIndex = '';
+        });
+      };
+
+      const layoutInitial = () => {
+        cards.forEach((card, idx) => {
+          card.style.transition = 'none';
+          card.style.transform = idx === activeIdx ? 'translateX(0%)' : 'translateX(100%)';
+          card.style.zIndex = idx === activeIdx ? '2' : '1';
+        });
+      };
+
+      const advanceSlide = () => {
+        if (document.hidden || !mobileQuery.matches || prefersReduced) return;
+        const curIdx = activeIdx;
+        const nextIdx = (activeIdx + 1) % cards.length;
+        const curCard = cards[curIdx];
+        const nextCard = cards[nextIdx];
+
+        nextCard.style.transition = 'none';
+        nextCard.style.transform = 'translateX(100%)';
+        nextCard.style.zIndex = '2';
+        curCard.style.zIndex = '1';
+        void nextCard.offsetWidth;
+
+        curCard.style.transition = SLIDE_TRANSITION;
+        nextCard.style.transition = SLIDE_TRANSITION;
+        curCard.style.transform = 'translateX(-100%)';
+        nextCard.style.transform = 'translateX(0%)';
+        activeIdx = nextIdx;
+      };
+
+      const syncCarouselMode = () => {
+        if (timerId) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+        if (mobileQuery.matches && !prefersReduced) {
+          layoutInitial();
+          timerId = window.setInterval(advanceSlide, 3000);
+        } else {
+          activeIdx = 0;
+          clearInlineStyles();
+        }
+      };
+
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener('change', syncCarouselMode);
+      } else {
+        window.addEventListener('resize', syncCarouselMode, { passive: true });
+      }
+      syncCarouselMode();
+    }
+  }
 })();
