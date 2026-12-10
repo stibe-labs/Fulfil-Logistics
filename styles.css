@@ -3258,6 +3258,26 @@ html.is-preloading {
   }
 }
 
+@media (min-width: 721px) {
+  .block-section {
+    padding-block: clamp(2.75rem, 4.5vw, 4rem);
+  }
+
+  .advantages-section {
+    padding-top: clamp(2.5rem, 4vw, 3.5rem);
+    padding-bottom: clamp(2.75rem, 4.5vw, 4rem);
+  }
+
+  .home-overview-intro {
+    padding-top: calc(var(--nav-height) + clamp(1.25rem, 2.2vw, 2rem)) !important;
+    padding-bottom: clamp(1.75rem, 2.8vw, 2.5rem) !important;
+  }
+
+  .home-stats-band {
+    padding-block: clamp(2.25rem, 3.5vw, 3rem) !important;
+  }
+}
+
 
 /* ==========================================================================
    ADMIN DASHBOARD CONSOLE (admin.html)
